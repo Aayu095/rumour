@@ -1,0 +1,17 @@
+[2026-12-18T16:39:24.150Z] [scout] crew on shift: scout, verifier, reporter (model: echo)
+[2026-12-18T16:39:24.152Z] [scout] 7 backups in manifest
+[2026-12-18T16:39:24.163Z] [verifier] restore drill: orders-2026-12-11.db
+[2026-12-18T16:39:24.545Z] [verifier] PASS orders-2026-12-11.db — app booted on the restored backup and counts reconciled
+[2026-12-18T16:39:24.545Z] [verifier] restore drill: orders-2026-12-12.db
+[2026-12-18T16:39:24.865Z] [verifier] PASS orders-2026-12-12.db — app booted on the restored backup and counts reconciled
+[2026-12-18T16:39:24.865Z] [verifier] restore drill: orders-2026-12-13.db
+[2026-12-18T16:39:24.964Z] [verifier] FAIL orders-2026-12-13.db — database integrity check failed on the restored copy (database disk image is malformed)
+[2026-12-18T16:39:24.964Z] [verifier] restore drill: orders-2026-12-14.db
+[2026-12-18T16:39:25.152Z] [verifier] FAIL orders-2026-12-14.db — app refused to boot on the restored backup (database open failed: no such table: meta)
+[2026-12-18T16:39:25.152Z] [verifier] restore drill: orders-2026-12-15.db
+[2026-12-18T16:39:25.457Z] [verifier] FAIL orders-2026-12-15.db — app booted but a smoke query failed (/orders/count returned 500)
+[2026-12-18T16:39:25.457Z] [verifier] restore drill: orders-2026-12-16.db
+[2026-12-18T16:39:25.551Z] [verifier] FAIL orders-2026-12-16.db — backup file is empty
+[2026-12-18T16:39:25.551Z] [verifier] restore drill: orders-2026-12-17.db
+[2026-12-18T16:39:25.898Z] [verifier] PASS orders-2026-12-17.db — app booted on the restored backup and counts reconciled
+[2026-12-18T16:39:25.899Z] [reporter] morning report written: 3 proved good, 4 refused, of 7 checked

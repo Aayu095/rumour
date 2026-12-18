@@ -1,0 +1,15 @@
+{
+  "file": "orders-2026-12-16.db",
+  "verdict": "FAIL",
+  "code": "EMPTY",
+  "reason": "backup file is empty",
+  "detail": "",
+  "counts": null,
+  "claimed": {
+    "customers": 55,
+    "orders": 310,
+    "orderItems": 0,
+    "revenueCents": 0
+  },
+  "ms": 0
+}

@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-18T16:39:16.423Z",
+  "seeded": true,
+  "backups": [
+    {
+      "file": "orders-2026-12-11.db",
+      "date": "2026-12-11",
+      "claimed": {
+        "customers": 40,
+        "orders": 180,
+        "orderItems": 365,
+        "revenueCents": 23286454
+      },
+      "sha256": "1115ec62e88bf24cc7839c0b9d309a7190ae570a37ebadb242f733d24dd94e1d",
+      "bytes": 57344
+    },
+    {
+      "file": "orders-2026-12-12.db",
+      "date": "2026-12-12",
+      "claimed": {
+        "customers": 44,
+        "orders": 210,
+        "orderItems": 388,
+        "revenueCents": 27103257
+      },
+      "sha256": "b47b2d1329069512fa3ea6c5a0e5195e0eeaed75bef98777ecf3b02733554f55",
+      "bytes": 61440
+    },
+    {
+      "file": "orders-2026-12-13.db",
+      "date": "2026-12-13",
+      "claimed": {
+        "customers": 47,
+        "orders": 235,
+        "orderItems": 467,
+        "revenueCents": 32074796
+      },
+      "sha256": "036f719955f46e565de821409ae0866882e88bd8b6ec1ab7eb405cb1e21f0a0b",
+      "bytes": 38297
+    },
+    {
+      "file": "orders-2026-12-14.db",
+      "date": "2026-12-14",
+      "claimed": {
+        "customers": 49,
+        "orders": 260,
+        "orderItems": 510,
+        "revenueCents": 38743289
+      },
+      "sha256": "fd40d6d4459bb16073bbb9194dc8232211970173e0e0dd3a9c020eff41ac6b2f",
+      "bytes": 45056
+    },
+    {
+      "file": "orders-2026-12-15.db",
+      "date": "2026-12-15",
+      "claimed": {
+        "customers": 52,
+        "orders": 288,
+        "orderItems": 573,
+        "revenueCents": 37403943
+      },
+      "sha256": "a4b6176ecfb7b275125c93222b5d7335b045adb5376509df0d84cf14417ac892",
+      "bytes": 73728
+    },
+    {
+      "file": "orders-2026-12-16.db",
+      "date": "2026-12-16",
+      "claimed": {
+        "customers": 55,
+        "orders": 310,
+        "orderItems": 0,
+        "revenueCents": 0
+      },
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "orders-2026-12-17.db",
+      "date": "2026-12-17",
+      "claimed": {
+        "customers": 58,
+        "orders": 340,
+        "orderItems": 684,
+        "revenueCents": 52488053
+      },
+      "sha256": "a449280dfa79ef132d6255e8600f67334bc89baa80e31fb79132b3376c9bb6f8",
+      "bytes": 81920
+    }
+  ]
+}

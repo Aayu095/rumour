@@ -1,0 +1,155 @@
+{
+  "generatedAt": "2026-12-18T16:39:25.899Z",
+  "startedAt": "2026-12-18T16:39:24.148Z",
+  "resumedFromCheckpoint": false,
+  "summary": {
+    "checked": 7,
+    "passed": 3,
+    "failed": 4,
+    "latestBackup": {
+      "file": "orders-2026-12-17.db",
+      "verdict": "PASS"
+    }
+  },
+  "results": [
+    {
+      "file": "orders-2026-12-11.db",
+      "verdict": "PASS",
+      "code": "OK",
+      "reason": "app booted on the restored backup and counts reconciled",
+      "detail": "",
+      "counts": {
+        "customers": 40,
+        "orders": 180,
+        "orderItems": 365,
+        "revenueCents": 23286454
+      },
+      "claimed": {
+        "customers": 40,
+        "orders": 180,
+        "orderItems": 365,
+        "revenueCents": 23286454
+      },
+      "ms": 168,
+      "omegaReceipt": "gtr_f8799ec7-1f85-41dc-9198-14040ec949f9",
+      "omegaReceiptStatus": "passed"
+    },
+    {
+      "file": "orders-2026-12-12.db",
+      "verdict": "PASS",
+      "code": "OK",
+      "reason": "app booted on the restored backup and counts reconciled",
+      "detail": "",
+      "counts": {
+        "customers": 44,
+        "orders": 210,
+        "orderItems": 388,
+        "revenueCents": 27103257
+      },
+      "claimed": {
+        "customers": 44,
+        "orders": 210,
+        "orderItems": 388,
+        "revenueCents": 27103257
+      },
+      "ms": 157,
+      "omegaReceipt": "gtr_3e699ef1-f8be-4378-8050-f441a0e7bdeb",
+      "omegaReceiptStatus": "passed"
+    },
+    {
+      "file": "orders-2026-12-13.db",
+      "verdict": "FAIL",
+      "code": "CORRUPT",
+      "reason": "database integrity check failed on the restored copy",
+      "detail": "database disk image is malformed",
+      "counts": null,
+      "claimed": {
+        "customers": 47,
+        "orders": 235,
+        "orderItems": 467,
+        "revenueCents": 32074796
+      },
+      "ms": 3,
+      "omegaReceipt": "gtr_17556c8a-a234-46a1-a31c-1889c29ae0f7",
+      "omegaReceiptStatus": "failed"
+    },
+    {
+      "file": "orders-2026-12-14.db",
+      "verdict": "FAIL",
+      "code": "BOOT_FAILED",
+      "reason": "app refused to boot on the restored backup",
+      "detail": "database open failed: no such table: meta",
+      "counts": null,
+      "claimed": {
+        "customers": 49,
+        "orders": 260,
+        "orderItems": 510,
+        "revenueCents": 38743289
+      },
+      "ms": 89,
+      "omegaReceipt": "gtr_ae4e1864-7335-4459-adc3-906a92822d60",
+      "omegaReceiptStatus": "failed"
+    },
+    {
+      "file": "orders-2026-12-15.db",
+      "verdict": "FAIL",
+      "code": "SMOKE_FAILED",
+      "reason": "app booted but a smoke query failed",
+      "detail": "/orders/count returned 500",
+      "counts": null,
+      "claimed": {
+        "customers": 52,
+        "orders": 288,
+        "orderItems": 573,
+        "revenueCents": 37403943
+      },
+      "ms": 152,
+      "omegaReceipt": "gtr_a557a30c-ae60-49fe-a020-e0486dea5f21",
+      "omegaReceiptStatus": "failed"
+    },
+    {
+      "file": "orders-2026-12-16.db",
+      "verdict": "FAIL",
+      "code": "EMPTY",
+      "reason": "backup file is empty",
+      "detail": "",
+      "counts": null,
+      "claimed": {
+        "customers": 55,
+        "orders": 310,
+        "orderItems": 0,
+        "revenueCents": 0
+      },
+      "ms": 0,
+      "omegaReceipt": "gtr_e7d46f0e-f637-43ef-8e83-34d3a6e133fe",
+      "omegaReceiptStatus": "failed"
+    },
+    {
+      "file": "orders-2026-12-17.db",
+      "verdict": "PASS",
+      "code": "OK",
+      "reason": "app booted on the restored backup and counts reconciled",
+      "detail": "",
+      "counts": {
+        "customers": 58,
+        "orders": 340,
+        "orderItems": 684,
+        "revenueCents": 52488053
+      },
+      "claimed": {
+        "customers": 58,
+        "orders": 340,
+        "orderItems": 684,
+        "revenueCents": 52488053
+      },
+      "ms": 185,
+      "omegaReceipt": "gtr_8e1738b0-9612-4106-ab56-7f82db13663d",
+      "omegaReceiptStatus": "passed"
+    }
+  ],
+  "honesty": [
+    "A backup is called good only when the app boots on the restored copy and counts reconcile with the manifest.",
+    "This is a restore test, not a load test. Load behaviour was not measured and is not claimed.",
+    "Source backups were read only; restores happened on copies in isolated sandboxes."
+  ]
+}
