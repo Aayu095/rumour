@@ -1,0 +1,20 @@
+{
+  "name": "rumour",
+  "version": "1.0.0",
+  "description": "Your backup is a rumour until it boots. Overnight restore drills that boot the real app on every backup.",
+  "main": "src/cli.js",
+  "scripts": {
+    "seed": "node sample-app/seed.js",
+    "start": "node src/cli.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0"
+  },
+  "type": "module"
+}

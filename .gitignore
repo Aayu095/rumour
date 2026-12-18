@@ -1,0 +1,6 @@
+node_modules/
+.env
+runs/.omega/
+runs/state.json
+runs/state.json.tmp
+*.db-journal
