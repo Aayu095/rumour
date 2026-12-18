@@ -120,3 +120,53 @@ test('pull-the-plug: killed mid-run, restart resumes without redoing finished ba
     assert.ok(log.includes(`skip ${file}`), `${file} was not rechecked after resume`);
   }
 });
+
+import { runLongRun } from '../src/longrun.js';
+import { copyFileSync, readdirSync } from 'node:fs';
+
+function freshBackups() {
+  const dir = mkdtempSync(join(tmpdir(), 'rumour-long-backups-'));
+  for (const f of readdirSync(backupsDir)) copyFileSync(join(backupsDir, f), join(dir, f));
+  return dir;
+}
+
+test('long run: scheduled passes, new backup arrives each pass, all re-verified', async () => {
+  const dir = freshBackups();
+  const runsDir = mkdtempSync(join(tmpdir(), 'rumour-long-runs-'));
+  const report = await runLongRun({ backupsDir: dir, runsDir, passes: 3, intervalMs: 50, log: () => {} });
+  assert.equal(report.passesCompleted, 3);
+  // 8 + 9 + 10 backups checked across passes (one arrival per pass)
+  assert.equal(report.totalVerifications, 27);
+  assert.equal(report.latestPass.checked, 10);
+  assert.equal(report.latestPass.passed, 6);
+  assert.equal(report.latestPass.failed, 4);
+  const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
+  assert.equal(manifest.backups.length, 10);
+  const log = readFileSync(join(runsDir, 'long-run.log'), 'utf8');
+  assert.ok(log.includes('new backup arrived'));
+  assert.ok(log.includes('sleeping'));
+  assert.ok(existsSync(join(runsDir, 'long-run-report.md')));
+});
+
+test('long run: verification budget cap stops the run honestly', async () => {
+  const dir = freshBackups();
+  const runsDir = mkdtempSync(join(tmpdir(), 'rumour-long-cap-'));
+  const report = await runLongRun({ backupsDir: dir, runsDir, passes: 7, intervalMs: 10, maxVerifications: 5, log: () => {} });
+  assert.equal(report.totalVerifications, 5);
+  assert.ok(report.stoppedReason.includes('budget'));
+});
+
+test('long run: graceful stop, then resume finishes without redoing', async () => {
+  const dir = freshBackups();
+  const runsDir = mkdtempSync(join(tmpdir(), 'rumour-long-resume-'));
+  const controller = new AbortController();
+  setTimeout(() => controller.abort(), 1200);
+  const stopped = await runLongRun({ backupsDir: dir, runsDir, passes: 2, intervalMs: 60_000, signal: controller.signal, log: () => {} });
+  assert.ok(stopped.stoppedReason.includes('graceful'));
+  const before = stopped.totalVerifications;
+  const resumed = await runLongRun({ backupsDir: dir, runsDir, passes: 2, intervalMs: 10, log: () => {} });
+  assert.equal(resumed.passesCompleted, 2);
+  assert.ok(resumed.totalVerifications > before);
+  const log = readFileSync(join(runsDir, 'long-run.log'), 'utf8');
+  assert.ok(log.includes('resumed'));
+});
