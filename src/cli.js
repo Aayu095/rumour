@@ -5,7 +5,7 @@
 //       (>=6h unattended), new backup arrives each pass, every backup
 //       re-verified from scratch, checkpointed, capped.
 //   node src/cli.js --demo                   short demo: 3 passes, 5s apart
-// Options: --backups DIR --runs DIR --delay-ms N --passes N
+// Options: --config FILE --backups DIR --runs DIR --delay-ms N --passes N
 //          --interval-min N --interval-sec N --max-minutes N
 //          --max-verifications N --no-arrive
 // Exit code 0 when the latest pass proved every backup good, else 1.
@@ -39,6 +39,7 @@ if (has('--passes') || has('--demo')) {
     maxVerifications: Number(opt('--max-verifications', '500')),
     arrive: !has('--no-arrive'),
     signal: controller.signal,
+    configPath: opt('--config', undefined),
   });
   process.exit(report.latestPass && report.latestPass.failed === 0 ? 0 : 1);
 }
@@ -47,5 +48,6 @@ const report = await runCrew({
   backupsDir: opt('--backups', undefined),
   runsDir: opt('--runs', undefined),
   delayMs: Number(opt('--delay-ms', '0')),
+  configPath: opt('--config', undefined),
 });
 process.exit(report.summary.failed === 0 ? 0 : 1);

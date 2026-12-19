@@ -1,6 +1,9 @@
 // Rumour engine: restore one backup into an isolated sandbox, boot the
-// real app against it, and reconcile what the app sees against what the
-// backup job claimed.
+// configured app against it, and reconcile what the app sees against
+// what the backup job claimed. App-agnostic: the boot command, health
+// path, smoke checks and count reconciliation all come from
+// rumour.config.json (see src/config.js). The bundled sample app is
+// only the demo configuration.
 //
 // The guardrail, in one sentence: Rumour refuses to call a backup good
 // unless the app boots on it and the counts reconcile.
@@ -10,22 +13,22 @@
 //   - The restore happens on a copy inside a fresh temp directory.
 //   - Backup paths must stay inside the backups directory (no traversal).
 //   - Oversized backups are refused before any work happens.
-//   - The app child process gets a minimal environment (no inherited
-//     secrets), binds to 127.0.0.1 only, and is killed on every path.
+//   - The app is spawned from an argv array (never a shell), gets a
+//     minimal environment (no inherited secrets), is expected to bind
+//     127.0.0.1, has its output capped, and is killed on every path.
 //   - Nothing from the environment is logged.
 import { spawn } from 'node:child_process';
-import { copyFileSync, mkdtempSync, rmSync, statSync, existsSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, rmSync, statSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve, sep, dirname } from 'node:path';
+import { join, resolve, sep, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { mergeConfig } from './config.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const APP_ENTRY = join(here, '..', 'sample-app', 'server.js');
 export const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
-const BOOT_TIMEOUT_MS = 10_000;
 
 export const REASONS = {
   OK: 'app booted on the restored backup and counts reconciled',
@@ -65,12 +68,26 @@ function integrityCheck(dbPath) {
   }
 }
 
-function bootApp(dbPath) {
+function bootApp(cfg, restoredPath, sandbox) {
+  const app = cfg.app;
+  const argv = app.command ? [...app.command] : [process.execPath, APP_ENTRY];
+  if (argv[0] === 'node') argv[0] = process.execPath;
+  const env = {
+    PATH: process.env.PATH || '',
+    ...app.env,
+    [app.dataEnv]: restoredPath,
+    RESTORED_PATH: restoredPath,
+    SANDBOX_DIR: sandbox,
+    [app.portEnv]: String(app.port),
+  };
   return new Promise((resolveBoot) => {
-    const child = spawn(process.execPath, [APP_ENTRY], {
-      env: { PATH: process.env.PATH || '', DB_PATH: dbPath, PORT: '0' },
+    const child = spawn(argv[0], argv.slice(1), {
+      cwd: app.cwd || cfg.baseDir || undefined,
+      env,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
+    const ready = app.readyPattern ? new RegExp(app.readyPattern) : null;
+    const cap = cfg.limits.maxOutputBytes;
     let stdout = '';
     let stderr = '';
     let settled = false;
@@ -80,13 +97,17 @@ function bootApp(dbPath) {
       clearTimeout(timer);
       resolveBoot({ child, ...result });
     };
-    const timer = setTimeout(() => finish({ ok: false, detail: 'boot timed out' }), BOOT_TIMEOUT_MS);
+    const timer = setTimeout(() => finish({ ok: false, detail: 'boot timed out' }), app.bootTimeoutMs);
     child.stdout.on('data', (chunk) => {
-      stdout += chunk;
-      const match = stdout.match(/READY (\d+)/);
-      if (match) finish({ ok: true, port: Number(match[1]) });
+      stdout = (stdout + chunk).slice(-cap);
+      if (ready) {
+        const match = stdout.match(ready);
+        if (match) finish({ ok: true, port: Number(match[1] || app.port) });
+      } else if (app.port > 0) {
+        finish({ ok: true, port: app.port });
+      }
     });
-    child.stderr.on('data', (chunk) => { stderr += chunk; });
+    child.stderr.on('data', (chunk) => { stderr = (stderr + chunk).slice(-cap); });
     child.on('exit', (code) => {
       if (!settled) finish({ ok: false, detail: stderr.trim().split('\n').pop() || `exited with code ${code}` });
     });
@@ -94,72 +115,78 @@ function bootApp(dbPath) {
   });
 }
 
-async function getJson(port, path) {
+async function getJson(port, path, expectStatus = 200) {
   const res = await fetch(`http://127.0.0.1:${port}${path}`, { signal: AbortSignal.timeout(5_000) });
-  if (!res.ok) throw new Error(`${path} returned ${res.status}`);
-  return res.json();
+  if (res.status !== expectStatus) throw new Error(`${path} returned ${res.status}, expected ${expectStatus}`);
+  const text = await res.text();
+  try { return JSON.parse(text); } catch { return { raw: text.slice(0, 500) }; }
 }
 
-export async function verifyBackup({ backupsDir, entry, limits = {} }) {
-  const maxBytes = limits.maxBackupBytes || MAX_BACKUP_BYTES;
+export async function verifyBackup({ backupsDir, entry, limits = {}, config = null }) {
+  const cfg = config ? mergeConfig(config, config.baseDir) : mergeConfig({});
+  if (limits.maxBackupBytes) cfg.limits.maxBackupBytes = limits.maxBackupBytes;
+  if (limits.maxOutputBytes) cfg.limits.maxOutputBytes = limits.maxOutputBytes;
   const started = Date.now();
   const file = entry.file;
+  const done = (v) => ({ ...v, ms: Date.now() - started });
   const sourcePath = resolveBackupPath(backupsDir, file);
-  if (!sourcePath) return { ...fail(file, 'OUTSIDE'), ms: Date.now() - started };
-  if (!existsSync(sourcePath)) return { ...fail(file, 'MISSING'), ms: Date.now() - started };
+  if (!sourcePath) return done(fail(file, 'OUTSIDE'));
+  if (!existsSync(sourcePath)) return done(fail(file, 'MISSING'));
 
   const { size } = statSync(sourcePath);
-  if (size === 0) return { ...fail(file, 'EMPTY'), claimed: entry.claimed, ms: Date.now() - started };
-  if (size > maxBytes) return { ...fail(file, 'TOO_LARGE', `${size} bytes`), claimed: entry.claimed, ms: Date.now() - started };
+  if (size === 0) return done({ ...fail(file, 'EMPTY'), claimed: entry.claimed ?? null });
+  if (size > cfg.limits.maxBackupBytes)
+    return done({ ...fail(file, 'TOO_LARGE', `${size} bytes`), claimed: entry.claimed ?? null });
+  if (entry.sha256 && sha256Of(sourcePath) !== entry.sha256)
+    return done({ ...fail(file, 'CHECKSUM_MISMATCH'), claimed: entry.claimed ?? null });
 
-  if (entry.sha256 && sha256Of(sourcePath) !== entry.sha256) {
-    return { ...fail(file, 'CHECKSUM_MISMATCH'), claimed: entry.claimed, ms: Date.now() - started };
-  }
   const sandbox = mkdtempSync(join(tmpdir(), 'rumour-restore-'));
   let child = null;
   try {
-    const restoredPath = join(sandbox, 'restored.db');
+    const restoredPath = join(sandbox, `restored${extname(file) || '.db'}`);
     copyFileSync(sourcePath, restoredPath);
 
-    const integrity = integrityCheck(restoredPath);
-    if (!integrity.ok) {
-      return { ...fail(file, 'CORRUPT', integrity.detail), claimed: entry.claimed, ms: Date.now() - started };
+    if (cfg.integrity === 'sqlite') {
+      const integrity = integrityCheck(restoredPath);
+      if (!integrity.ok)
+        return done({ ...fail(file, 'CORRUPT', integrity.detail), claimed: entry.claimed ?? null });
     }
 
-    const boot = await bootApp(restoredPath);
+    const boot = await bootApp(cfg, restoredPath, sandbox);
     child = boot.child;
-    if (!boot.ok) {
-      return { ...fail(file, 'BOOT_FAILED', boot.detail), claimed: entry.claimed, ms: Date.now() - started };
-    }
+    if (!boot.ok)
+      return done({ ...fail(file, 'BOOT_FAILED', boot.detail), claimed: entry.claimed ?? null });
 
-    let counts;
+    let counts = null;
     try {
-      const health = await getJson(boot.port, '/health');
-      if (!health.ok) throw new Error('health check not ok');
-      counts = await getJson(boot.port, '/orders/count');
-      const recent = await getJson(boot.port, '/orders?limit=3');
-      if (!Array.isArray(recent.orders)) throw new Error('orders smoke query malformed');
-    } catch (err) {
-      return { ...fail(file, 'SMOKE_FAILED', err.message), claimed: entry.claimed, ms: Date.now() - started };
-    }
-
-    const mismatches = [];
-    for (const key of ['customers', 'orders', 'orderItems', 'revenueCents']) {
-      if (entry.claimed && counts[key] !== entry.claimed[key]) {
-        mismatches.push(`${key}: manifest claims ${entry.claimed[key]}, app sees ${counts[key]}`);
+      if (cfg.app.healthPath) {
+        const health = await getJson(boot.port, cfg.app.healthPath);
+        if (health && health.ok === false) throw new Error('health check not ok');
       }
-    }
-    if (mismatches.length > 0) {
-      return {
-        file, verdict: 'FAIL', code: 'COUNT_MISMATCH', reason: REASONS.COUNT_MISMATCH,
-        detail: mismatches.join('; '), counts, claimed: entry.claimed, ms: Date.now() - started,
-      };
+      for (const check of cfg.smokeChecks) {
+        const body = await getJson(boot.port, check.path, check.expectStatus || 200);
+        if (check.counts) counts = body;
+      }
+    } catch (err) {
+      return done({ ...fail(file, 'SMOKE_FAILED', err.message), claimed: entry.claimed ?? null });
     }
 
-    return {
-      file, verdict: 'PASS', code: 'OK', reason: REASONS.OK, detail: '',
-      counts, claimed: entry.claimed, ms: Date.now() - started,
-    };
+    if (entry.claimed) {
+      if (!counts || typeof counts !== 'object')
+        return done({ ...fail(file, 'SMOKE_FAILED', 'manifest claims counts but no smoke check is marked counts:true'),
+          claimed: entry.claimed });
+      const mismatches = [];
+      for (const [key, claimed] of Object.entries(entry.claimed)) {
+        if (counts[key] !== claimed)
+          mismatches.push(`${key}: manifest claims ${claimed}, app sees ${counts[key]}`);
+      }
+      if (mismatches.length > 0)
+        return done({ file, verdict: 'FAIL', code: 'COUNT_MISMATCH', reason: REASONS.COUNT_MISMATCH,
+          detail: mismatches.join('; '), counts, claimed: entry.claimed });
+    }
+
+    return done({ file, verdict: 'PASS', code: 'OK', reason: REASONS.OK, detail: '',
+      counts, claimed: entry.claimed ?? null });
   } finally {
     if (child && !child.killed) child.kill('SIGKILL');
     rmSync(sandbox, { recursive: true, force: true });
