@@ -1,1 +1,58 @@
-{"alerts":{"onFailureOnly":false,"webhookEnv":"RUMOUR_WEBHOOK_URL"},"app":{"bootTimeoutMs":10000,"command":["node","sample-app/server.js"],"cwd":".","dataEnv":"DB_PATH","env":{},"healthPath":"/health","port":0,"portEnv":"PORT","readyPattern":"READY (\\d+)"},"backupPattern":".db","backupsDir":"./backups","integrity":"sqlite","limits":{"maxBackupBytes":52428800,"maxMinutes":480,"maxOutputBytes":65536,"maxVerifications":500},"manifest":"manifest.json","smokeChecks":[{"counts":true,"path":"/orders/count"},{"path":"/orders?limit=3"}],"sonar":{"branch":"main","host":"https://sonarcloud.io","projectKey":null,"tokenEnv":"SONAR_TOKEN"},"tirion":{"command":["tirion"],"enabled":false}}
+{
+  "alerts": {
+    "onFailureOnly": false,
+    "webhookEnv": "RUMOUR_WEBHOOK_URL"
+  },
+  "app": {
+    "bootTimeoutMs": 10000,
+    "command": [
+      "node",
+      "sample-app/server.js"
+    ],
+    "cwd": ".",
+    "dataEnv": "DB_PATH",
+    "env": {},
+    "healthPath": "/health",
+    "port": 0,
+    "portEnv": "PORT",
+    "readyPattern": "READY (\\d+)"
+  },
+  "backupPattern": ".db",
+  "backupsDir": "./backups",
+  "integrity": "sqlite",
+  "limits": {
+    "maxBackupBytes": 52428800,
+    "maxMinutes": 480,
+    "maxOutputBytes": 65536,
+    "maxVerifications": 500
+  },
+  "manifest": "manifest.json",
+  "narration": {
+    "apiKeyEnv": "GEMINI_API_KEY",
+    "enabled": true,
+    "helper": null,
+    "model": "gemini-2.5-flash",
+    "timeoutMs": 30000
+  },
+  "smokeChecks": [
+    {
+      "counts": true,
+      "path": "/orders/count"
+    },
+    {
+      "path": "/orders?limit=3"
+    }
+  ],
+  "sonar": {
+    "branch": "main",
+    "host": "https://sonarcloud.io",
+    "projectKey": null,
+    "tokenEnv": "SONAR_TOKEN"
+  },
+  "tirion": {
+    "command": [
+      "tirion"
+    ],
+    "enabled": false
+  }
+}

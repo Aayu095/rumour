@@ -36,6 +36,12 @@ export function renderMarkdown(report) {
   if (summary.latestBackup) {
     lines.push(`Latest backup \`${summary.latestBackup.file}\`: **${summary.latestBackup.verdict}**.`);
   }
+  if (report.narration?.text) {
+    lines.push('');
+    lines.push(report.narration.text);
+    lines.push('');
+    lines.push(`_Narration: ${report.narration.source === 'gemini' ? `Gemini (${report.narration.model}) summarising final verdicts; verdicts are deterministic and never model-decided` : 'template (Gemini narration unavailable or disabled)'}_`);
+  }
   if (report.resumedFromCheckpoint) {
     lines.push('This run resumed from a checkpoint after an interruption; finished backups were not rechecked.');
   }

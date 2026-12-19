@@ -32,11 +32,16 @@ export const DEFAULT_CONFIG = {
   alerts: { webhookEnv: 'RUMOUR_WEBHOOK_URL', onFailureOnly: false },
   tirion: { enabled: false, command: ['tirion'] },
   sonar: { host: 'https://sonarcloud.io', projectKey: null, branch: 'main', tokenEnv: 'SONAR_TOKEN' },
+  // Reporter narration: Gemini writes the morning paragraph from final
+  // verdicts; it never decides one. helper = argv command reading a
+  // prompt on stdin (credential-surrogate route, no raw key here);
+  // otherwise apiKeyEnv names the env var holding the Gemini key.
+  narration: { enabled: false, model: 'gemini-2.5-flash', apiKeyEnv: 'GEMINI_API_KEY', helper: null, timeoutMs: 30_000 },
 };
 
 const TOP = new Set(Object.keys(DEFAULT_CONFIG));
 const NESTED = Object.fromEntries(
-  ['app', 'limits', 'alerts', 'tirion', 'sonar'].map((s) => [s, new Set(Object.keys(DEFAULT_CONFIG[s]))]),
+  ['app', 'limits', 'alerts', 'tirion', 'sonar', 'narration'].map((s) => [s, new Set(Object.keys(DEFAULT_CONFIG[s]))]),
 );
 const ENV_NAME = /^[A-Z][A-Z0-9_]*$/;
 const isArgv = (v) => Array.isArray(v) && v.length > 0 && v.every((c) => typeof c === 'string' && c);
@@ -97,6 +102,14 @@ export function validateConfig(raw) {
   if (raw.sonar?.host !== undefined && !/^https:\/\//.test(raw.sonar.host)) errors.push('sonar.host must be an https URL');
   if (raw.sonar?.tokenEnv !== undefined && !ENV_NAME.test(raw.sonar.tokenEnv))
     errors.push('sonar.tokenEnv must be an environment variable name');
+  if (raw.narration?.apiKeyEnv !== undefined && !ENV_NAME.test(raw.narration.apiKeyEnv))
+    errors.push('narration.apiKeyEnv must be an environment variable name');
+  if (raw.narration?.helper !== undefined && raw.narration.helper !== null && !isArgv(raw.narration.helper))
+    errors.push('narration.helper must be a non-empty array of strings (no shell) or null');
+  if (raw.narration?.model !== undefined && !/^[a-z0-9][a-z0-9.-]*$/i.test(raw.narration.model))
+    errors.push('narration.model must be a model name');
+  if (raw.narration?.timeoutMs !== undefined && !(raw.narration.timeoutMs >= 1000 && raw.narration.timeoutMs <= 120_000))
+    errors.push('narration.timeoutMs must be 1000..120000');
   return errors;
 }
 
@@ -111,6 +124,7 @@ export function mergeConfig(input = {}, baseDir = ROOT) {
     alerts: { ...DEFAULT_CONFIG.alerts, ...(raw.alerts || {}) },
     tirion: { ...structuredClone(DEFAULT_CONFIG.tirion), ...(raw.tirion || {}) },
     sonar: { ...DEFAULT_CONFIG.sonar, ...(raw.sonar || {}) },
+    narration: { ...structuredClone(DEFAULT_CONFIG.narration), ...(raw.narration || {}) },
     baseDir,
   };
   cfg.backupsDir = isAbsolute(cfg.backupsDir) ? cfg.backupsDir : resolve(baseDir, cfg.backupsDir);

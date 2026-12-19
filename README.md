@@ -61,8 +61,11 @@ instead of pretending.
 Other AI tools used during development, as the event rules require
 listing: an AI coding assistant helped write and review parts of this
 codebase. Verdicts never depend on any model: the crew's tools are
-deterministic, and a model (`GEMINI_API_KEY` + `OMEGA_MODEL`) is
-optional narration only.
+deterministic, and Gemini (`config.narration`, model
+`gemini-2.5-flash`) is optional narration only: it writes the morning
+report's summary paragraph from final verdicts, labelled with its
+source, with a template fallback when unavailable. It never decides
+a verdict.
 
 ## Proof, with caveats
 
@@ -75,9 +78,10 @@ hourly drill passes over the bundled sample orders service:
   (truncated copy, stale schema, missing table, empty file).
 - Pull-the-plug is tested: kill the crew mid-run, restart, finished
   backups are skipped from the checkpoint.
-- **26 tests pass** (`npm test`): engine, foreign-app config, crew,
+- **32 tests pass** (`npm test`): engine, foreign-app config, crew,
   pull-the-plug, long run, audit chain, alerts, SonarQube gate, and
-  the finding → Tirion → gate loop.
+  the finding → Tirion → gate loop, and Gemini narration with
+  template fallback.
 
 Caveats, plainly: the sample backups are seeded locally and the four
 failures are planted the way real ones happen; arriving backups in the

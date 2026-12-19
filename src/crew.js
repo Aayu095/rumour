@@ -19,7 +19,7 @@
 //
 // Caps are visible in every report: verification budget and wall-clock
 // budget from config.limits. Verdicts are deterministic; a model is
-// optional narration (GEMINI_API_KEY + OMEGA_MODEL) and never decides.
+// optional Gemini narration (config.narration) and never decides.
 import { defineHarness, agent, tool } from '@future-agi/omega-sdk';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, appendFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -29,6 +29,7 @@ import { loadConfig, mergeConfig } from './config.js';
 import { appendAudit, verifyAudit } from './audit.js';
 import { proposeRepair, isDriftFailure } from './repair.js';
 import { sendMorningAlert } from './alerts.js';
+import { narrate } from './narrate.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, '..');
@@ -176,6 +177,11 @@ export async function runCrew({
       writeLog('reporter', `repair proposal for ${verdict.file}: ${proposal.ready ? 'READY (SonarQube gate passes)' : `not ready (${proposal.gate.detail})`}; nothing auto-merged`);
     }
   }
+
+  // Reporter narration: Gemini summarises final verdicts when
+  // configured; template otherwise. Never decides a verdict.
+  report.narration = await narrate(report, cfg, { fetchImpl });
+  writeLog('reporter', `morning narration: ${report.narration.source}${report.narration.model ? ` (${report.narration.model})` : ''}`);
 
   report.alert = await sendMorningAlert({ report, config: cfg, webhookUrl, fetchImpl });
   if (report.alert.attempted) writeLog('reporter', `morning alert: ${report.alert.detail}`);
