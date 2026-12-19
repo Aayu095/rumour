@@ -60,9 +60,11 @@ npm test         # engine, crew, pull-the-plug, and long-run tests
 One crew run finishes in seconds, so an overnight log has to come from
 real scheduled work, not padding. Long-run mode runs drill passes on a
 schedule; each pass a new backup arrives, every backup in the manifest
-is re-verified from scratch, and the pass is checkpointed. Sleep
-between passes is logged plainly. Kill it mid-pass and restart — the
-pass resumes without redoing finished backups.
+is re-verified from scratch, and the pass is checkpointed. Every drill
+in every pass runs as an Omega governed command, so each verdict in
+the log carries its Omega receipt id. Sleep between passes is logged
+plainly. Kill it mid-pass and restart — the pass resumes without
+redoing finished backups.
 
 ```sh
 node src/cli.js --passes 7 --interval-min 60   # >=6h unattended

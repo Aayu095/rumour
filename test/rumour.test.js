@@ -146,6 +146,14 @@ test('long run: scheduled passes, new backup arrives each pass, all re-verified'
   assert.ok(log.includes('new backup arrived'));
   assert.ok(log.includes('sleeping'));
   assert.ok(existsSync(join(runsDir, 'long-run-report.md')));
+  // The long run is Omega agent work, not a plain timer loop: every
+  // verdict in every pass carries an Omega governed-command receipt.
+  for (const pass of report.passes) {
+    for (const verdict of Object.values(pass.results)) {
+      assert.ok(verdict.omegaReceipt, `pass ${pass.pass} ${verdict.file} carries an Omega receipt`);
+    }
+  }
+  assert.ok(log.includes('omega receipt'));
 });
 
 test('long run: verification budget cap stops the run honestly', async () => {
@@ -166,6 +174,9 @@ test('long run: graceful stop, then resume finishes without redoing', async () =
   const before = stopped.totalVerifications;
   const resumed = await runLongRun({ backupsDir: dir, runsDir, passes: 2, intervalMs: 10, log: () => {} });
   assert.equal(resumed.passesCompleted, 2);
+  // The earlier invocation's stop does not stain the completed run.
+  assert.equal(resumed.stoppedReason, null);
+  assert.ok(resumed.finishedAt);
   assert.ok(resumed.totalVerifications > before);
   const log = readFileSync(join(runsDir, 'long-run.log'), 'utf8');
   assert.ok(log.includes('resumed'));

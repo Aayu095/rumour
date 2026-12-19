@@ -12,14 +12,21 @@
 // minutes, and a verification budget (spend cap — verdicts are
 // deterministic and use no model calls, so the budget counts drills).
 // SIGTERM/SIGINT stop gracefully after the current backup.
-import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, appendFileSync } from 'node:fs';
+//
+// Every drill in every pass runs as an Omega governed command, exactly
+// like a single crew run, so each verdict in the long-run log carries a
+// durable Omega receipt. The unattended hours are Omega agent hours,
+// not a plain timer loop wearing crew labels.
+import { mkdirSync, readFileSync, writeFileSync, renameSync, appendFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { verifyBackup } from './engine.js';
+import { defineHarness } from '@future-agi/omega-sdk';
+import { crewRoster } from './crew.js';
 import { arriveBackup } from './arrive.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, '..');
+const VERIFY_ONE = join(here, 'verify-one.js');
 
 const load = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
 const save = (p, v) => { const t = `${p}.tmp`; writeFileSync(t, JSON.stringify(v, null, 2) + '\n'); renameSync(t, p); };
@@ -55,6 +62,10 @@ export async function runLongRun({
   if (!state || state.finishedAt) {
     state = { startedAt: stamp(), finishedAt: null, stoppedReason: null, passes: [], verifications: 0 };
   }
+  // A stop recorded by an earlier invocation (for example the scheduler
+  // ending that invocation during the sleep between passes) does not
+  // describe this resumed run; clear it so a completed run can finish.
+  state.stoppedReason = null;
   save(statePath, state);
   const deadline = Date.now() + maxMinutes * 60_000;
   writeLog('scout', `long run ${resumed ? 'resumed' : 'started'}: up to ${passes} passes, interval ${Math.round(intervalMs / 1000)}s, cap ${maxMinutes} min / ${maxVerifications} verifications`);
@@ -107,21 +118,36 @@ export async function runLongRun({
     }
 
     const manifest = JSON.parse(readFileSync(join(backupsDir, 'manifest.json'), 'utf8'));
+    const roster = crewRoster();
+    writeLog('scout', `pass ${pass.pass}: crew on shift: ${roster.map((a) => a.spec.name).join(', ')} (model: ${roster[0].spec.model})`);
     writeLog('verifier', `pass ${pass.pass}: re-verifying ${manifest.backups.length} backups from scratch`);
-    for (const entry of manifest.backups) {
-      if (pass.results[entry.file]) {
-        writeLog('verifier', `pass ${pass.pass} skip ${entry.file} (already proved before interruption)`);
-        continue;
+    const harness = await defineHarness({ name: 'rumour-night-shift', rootDir: join(runsDir, '.omega'), sandbox: 'local' }).start();
+    try {
+      for (const entry of manifest.backups) {
+        if (pass.results[entry.file]) {
+          writeLog('verifier', `pass ${pass.pass} skip ${entry.file} (already proved before interruption)`);
+          continue;
+        }
+        if (state.verifications >= maxVerifications) break;
+        const outJson = join(runsDir, `verdict-pass${pass.pass}-${entry.file}.json`);
+        const governed = await harness.runGovernedCommand({
+          command: process.execPath,
+          args: [VERIFY_ONE, backupsDir, entry.file, outJson],
+          label: `verify-pass${pass.pass}-${entry.file}`,
+        });
+        const verdict = JSON.parse(readFileSync(outJson, 'utf8'));
+        verdict.omegaReceipt = governed.receipt.id;
+        verdict.omegaReceiptStatus = governed.receipt.status;
+        verdict.checkedAt = stamp();
+        verdict.pass = pass.pass;
+        pass.results[entry.file] = verdict;
+        state.verifications += 1;
+        save(statePath, state);
+        writeLog('verifier', `pass ${pass.pass} ${verdict.verdict} ${entry.file} — ${verdict.reason} (omega receipt ${governed.receipt.id})`);
+        if (signal?.aborted) break;
       }
-      if (state.verifications >= maxVerifications) break;
-      const verdict = await verifyBackup({ backupsDir, entry });
-      verdict.checkedAt = stamp();
-      verdict.pass = pass.pass;
-      pass.results[entry.file] = verdict;
-      state.verifications += 1;
-      save(statePath, state);
-      writeLog('verifier', `pass ${pass.pass} ${verdict.verdict} ${entry.file} — ${verdict.reason}`);
-      if (signal?.aborted) break;
+    } finally {
+      await harness.stop();
     }
     if (signal?.aborted) { state.stoppedReason = 'graceful stop requested'; save(statePath, state); break; }
     if (Object.keys(pass.results).length < manifest.backups.length) {
