@@ -1,5 +1,6 @@
+import { analyse, renderAnalytics } from './analytics.js';
 // Morning report: what the night crew proved, and what it refused to claim.
-export function buildReport({ results, startedAt, finishedAt, resumed }) {
+export function buildReport({ results, startedAt, finishedAt, resumed, passes = [] }) {
   const passed = results.filter((r) => r.verdict === 'PASS');
   const failed = results.filter((r) => r.verdict === 'FAIL');
   const latest = results[results.length - 1];
@@ -14,6 +15,7 @@ export function buildReport({ results, startedAt, finishedAt, resumed }) {
       latestBackup: latest ? { file: latest.file, verdict: latest.verdict } : null,
     },
     results,
+    analytics: analyse({ results, passes }),
     honesty: [
       'A backup is called good only when the app boots on the restored copy and counts reconcile with the manifest.',
       'This is a restore test, not a load test. Load behaviour was not measured and is not claimed.',
@@ -43,6 +45,8 @@ export function renderMarkdown(report) {
     const why = r.detail ? `${r.reason} (${r.detail})` : r.reason;
     lines.push(`| \`${r.file}\` | ${r.verdict === 'PASS' ? 'PASS' : '**FAIL**'} | ${why} |`);
   }
+  lines.push('');
+  if (report.analytics) lines.push(renderAnalytics(report.analytics));
   lines.push('');
   lines.push('## What this does not claim');
   lines.push('');

@@ -1,0 +1,7 @@
+{
+  "backupsDir": "./backups",
+  "manifest": "manifest.json",
+  "app": { "command": ["node", "server.js"], "healthPath": "/health", "bootTimeoutMs": 10000 },
+  "smokeChecks": [{ "path": "/orders/count" }],
+  "limits": { "maxBackupBytes": 52428800, "maxOutputBytes": 65536 }
+}

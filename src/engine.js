@@ -37,6 +37,7 @@ export const REASONS = {
   BOOT_FAILED: 'app refused to boot on the restored backup',
   COUNT_MISMATCH: 'app booted but counts do not match the backup manifest',
   SMOKE_FAILED: 'app booted but a smoke query failed',
+  CHECKSUM_MISMATCH: 'backup bytes do not match the manifest sha256 and were refused',
 };
 
 function fail(file, code, detail = '') {
@@ -99,7 +100,8 @@ async function getJson(port, path) {
   return res.json();
 }
 
-export async function verifyBackup({ backupsDir, entry }) {
+export async function verifyBackup({ backupsDir, entry, limits = {} }) {
+  const maxBytes = limits.maxBackupBytes || MAX_BACKUP_BYTES;
   const started = Date.now();
   const file = entry.file;
   const sourcePath = resolveBackupPath(backupsDir, file);
@@ -108,8 +110,11 @@ export async function verifyBackup({ backupsDir, entry }) {
 
   const { size } = statSync(sourcePath);
   if (size === 0) return { ...fail(file, 'EMPTY'), claimed: entry.claimed, ms: Date.now() - started };
-  if (size > MAX_BACKUP_BYTES) return { ...fail(file, 'TOO_LARGE', `${size} bytes`), claimed: entry.claimed, ms: Date.now() - started };
+  if (size > maxBytes) return { ...fail(file, 'TOO_LARGE', `${size} bytes`), claimed: entry.claimed, ms: Date.now() - started };
 
+  if (entry.sha256 && sha256Of(sourcePath) !== entry.sha256) {
+    return { ...fail(file, 'CHECKSUM_MISMATCH'), claimed: entry.claimed, ms: Date.now() - started };
+  }
   const sandbox = mkdtempSync(join(tmpdir(), 'rumour-restore-'));
   let child = null;
   try {

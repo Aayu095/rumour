@@ -135,3 +135,28 @@ boot, health, smoke, reconcile, verdict.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Point it at your own app
+
+Copy `rumour.config.example.json` to `rumour.config.json`: backup
+directory, app boot command (argv array, never a shell string), health
+path, smoke checks, and size/output caps. Validation is strict — unknown
+keys fail at startup. The manifest is optional; when present, claimed
+counts and sha256 are reconciled and a checksum mismatch is refused
+before any restore.
+
+## Repair proposals, not auto-merges
+
+When schema drift stops the app booting on a restored backup, Rumour
+writes a repair proposal (patch + PR description) under `runs/repairs/`.
+Nothing auto-merges. With `RUMOUR_TIRION=1` and Tirion configured, the
+proposal is handed to Tirion headless for review; without it, the
+proposal says so plainly.
+
+## Report depth and audit chain
+
+The morning report carries trend across passes, time-to-restore per
+backup, recovery-point (RPO) estimate from the newest proved-good
+backup, and refusals grouped by cause. Verdicts can be appended to a
+hash-chained audit log (`src/audit.js`); editing any entry breaks
+verification.
