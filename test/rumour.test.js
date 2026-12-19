@@ -122,7 +122,7 @@ test('pull-the-plug: killed mid-run, restart resumes without redoing finished ba
 });
 
 import { runLongRun } from '../src/longrun.js';
-import { copyFileSync, readdirSync } from 'node:fs';
+import { copyFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 function freshBackups() {
   const dir = mkdtempSync(join(tmpdir(), 'rumour-long-backups-'));
@@ -169,4 +169,17 @@ test('long run: graceful stop, then resume finishes without redoing', async () =
   assert.ok(resumed.totalVerifications > before);
   const log = readFileSync(join(runsDir, 'long-run.log'), 'utf8');
   assert.ok(log.includes('resumed'));
+});
+
+test('long run: a stray backup file left by an earlier attempt does not crash the arrival', async () => {
+  const dir = freshBackups();
+  const runsDir = mkdtempSync(join(tmpdir(), 'rumour-long-stray-'));
+  // A file from a previous attempt that the reseeded manifest forgot.
+  writeFileSync(join(dir, 'orders-2026-12-18.db'), 'stray file from an earlier attempt');
+  const report = await runLongRun({ backupsDir: dir, runsDir, passes: 1, intervalMs: 10, log: () => {} });
+  assert.equal(report.passesCompleted, 1);
+  assert.equal(report.latestPass.checked, 8);
+  assert.equal(readFileSync(join(dir, 'orders-2026-12-18.db'), 'utf8'), 'stray file from an earlier attempt');
+  const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
+  assert.ok(manifest.backups.some((b) => b.file === 'orders-2026-12-19.db'));
 });
