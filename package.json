@@ -6,7 +6,8 @@
   "scripts": {
     "seed": "node sample-app/seed.js",
     "start": "node src/cli.js",
-    "test": "node --test"
+    "test": "node --test",
+    "gate": "node src/sonar-gate.js"
   },
   "keywords": [],
   "author": "",

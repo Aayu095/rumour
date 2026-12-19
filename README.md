@@ -2,49 +2,91 @@
 
 **Your backup is a rumour until it boots.**
 
-Every team takes backups. Almost nobody checks that a backup can actually
-bring the app back. The backup job reports success, the file exists, and
-the truth only shows up on the worst possible day.
+Every team takes backups. Almost nobody checks that a backup can
+actually bring the app back. The backup job reports success, the file
+exists, and the truth shows up on the worst possible day.
 
 Rumour is a night crew of agents that settles the question while you
 sleep. For every backup it:
 
-1. restores the backup into an isolated sandbox (the source is read-only,
-   never modified),
+1. restores the backup into an isolated sandbox (the source is
+   read-only, never modified),
 2. boots the real app against the restored data,
-3. runs health and smoke queries,
+3. runs the health check and smoke queries from your config,
 4. reconciles what the app sees against what the backup job claimed,
-5. and writes a morning report: what proved good, what was refused, and why.
+5. and writes a morning report: what proved good, what was refused,
+   and why.
 
 The guardrail is the product: **Rumour refuses to call a backup good
 unless the app boots on it and the counts reconcile.**
 
-This is a restore test, not a load test. Load behaviour is not measured
-and never claimed.
+This is a restore test, not a load test. Load behaviour is not
+measured and never claimed.
 
-## The crew
+## The sponsor stack is the hero
 
-Rumour runs on [Omega](https://docs.futureagi.com/docs/omega/) (Future
-AGI), with three roles:
+Remove any one of these and the product dies, not just gets worse:
 
-- **Scout** reads the backup manifest and queues one task per backup.
-- **Verifier** runs each restore drill as an Omega governed command, so
-  every verdict carries a durable receipt in the harness ledger.
-- **Reporter** writes the morning report from checkpointed verdicts.
+- **Omega (Future AGI) runs the crew.** Scout, Verifier and Reporter
+  are Omega agents. Every drill executes as an Omega governed command,
+  and a verdict is recorded **only** when it carries its Omega receipt
+  — no receipt, no verdict, enforced in code
+  (`requireOmegaReceipt` in `src/crew.js`). Progress is checkpointed
+  after every backup, so killing the process mid-run and restarting
+  resumes without redoing finished work. Remove Omega and there are no
+  governed commands, no receipts, and no report.
+- **Tirion (Sonar) writes the fix.** When schema drift stops the app
+  booting on a restored backup, the crew hands the finding to Tirion
+  headless (`tirion --prompt`, see `src/repair.js`) and the fix comes
+  back as a proposal for a human. Nothing auto-merges, ever. Remove
+  Tirion and drift is reported but never repaired.
+- **SonarQube (Sonar) guards the gate.** A repair proposal is marked
+  ready only when the SonarQube quality gate passes, checked through
+  its API (`src/sonar.js`, `node src/sonar-gate.js`). Gate red,
+  unconfigured or unreachable — the proposal stays not ready and says
+  why. An unconfigured gate is never reported as a pass. Remove
+  SonarQube and nothing may merge, by design.
 
-Progress is checkpointed after every backup. Kill the process mid-run,
-start it again, and finished backups are not rechecked — try it:
+The closed loop: **finding → Tirion fix → SonarQube gate → proposal →
+human merges.**
 
-```sh
-node src/cli.js --delay-ms 700   # Ctrl-C or kill it halfway
-node src/cli.js                  # resumes where it stopped
-```
+Honest status: the Omega crew is live and every number below carries
+its receipts. The Tirion repair call and the SonarQube gate check are
+built and tested, but a real Tirion build session and a connected
+SonarQube Cloud project are still pending setup (model key in Tirion's
+protected storage, public repo import). Until then proposals are
+written without Tirion and stay not ready — the report says so plainly
+instead of pretending.
 
-The crew's tools are deterministic; verdicts never depend on model
-output. A model is optional narration: set `GEMINI_API_KEY` and
-`OMEGA_MODEL=google:gemini-2.5-flash` in `.env` (see `.env.example`).
+Other AI tools used during development, as the event rules require
+listing: an AI coding assistant helped write and review parts of this
+codebase. Verdicts never depend on any model: the crew's tools are
+deterministic, and a model (`GEMINI_API_KEY` + `OMEGA_MODEL`) is
+optional narration only.
 
-## Quick start
+## Proof, with caveats
+
+From the long run on 19 Dec 2026 (`runs/long-run-report.md`), seven
+hourly drill passes over the bundled sample orders service:
+
+- **112 restore drills**: 84 backups proved good, 28 refused.
+- **112 Omega receipts** — one per verdict, no exceptions.
+- Latest pass: 19 backups checked, 15 proved good, 4 refused
+  (truncated copy, stale schema, missing table, empty file).
+- Pull-the-plug is tested: kill the crew mid-run, restart, finished
+  backups are skipped from the checkpoint.
+- **26 tests pass** (`npm test`): engine, foreign-app config, crew,
+  pull-the-plug, long run, audit chain, alerts, SonarQube gate, and
+  the finding → Tirion → gate loop.
+
+Caveats, plainly: the sample backups are seeded locally and the four
+failures are planted the way real ones happen; arriving backups in the
+demo long run are generated by the sample service (in production that
+file is your backup job's output, and `--no-arrive` turns generation
+off). Sleep between passes is logged as sleep, not disguised as work.
+Load was not measured.
+
+## Quick start (demo)
 
 Requires Node.js 22.18 or later. No other services.
 
@@ -52,111 +94,92 @@ Requires Node.js 22.18 or later. No other services.
 npm install
 npm run seed     # create a week of sample backups + manifest
 npm start        # run the night crew once
-npm test         # engine, crew, pull-the-plug, and long-run tests
+npm test         # 26 tests
 ```
 
-## Long run (scheduled drill passes)
+Try the pull-the-plug test yourself:
+
+```sh
+node src/cli.js --delay-ms 700   # kill it halfway
+node src/cli.js                  # resumes where it stopped
+```
+
+The site in `site/index.html` is a single self-contained page showing
+the drill, the proof numbers and the morning report.
+
+## Point it at your own app
+
+Copy `rumour.config.example.json` to `rumour.config.json` and set:
+
+- `backupsDir` and `manifest` (or `manifest: null` and Scout lists
+  files matching `backupPattern`),
+- `app.command` — your boot command as an argv array, never a shell
+  string; the restored backup path arrives in the `dataEnv` variable
+  (default `DB_PATH`), the port in `portEnv`,
+- `app.healthPath` and `app.readyPattern` (capture group 1 is the port
+  your app chose),
+- `smokeChecks` — the queries that prove the app works on the restored
+  data; mark one `counts: true` to reconcile against manifest claims,
+- `limits` — backup size, output, verification and wall-clock caps.
+  Caps are printed in every report.
+- `alerts.webhookEnv` — name of the environment variable holding your
+  Slack/Discord webhook URL for the morning report. The URL itself
+  never goes in the config file.
+- `tirion.enabled` and `sonar.projectKey` — turn on the repair loop
+  once Tirion is authenticated and the repo is in SonarQube Cloud. The
+  Sonar token comes from the `sonar.tokenEnv` environment variable.
+
+Validation is strict: unknown keys and unsafe values fail at startup,
+so a typo cannot silently drill nothing. The engine is app-agnostic —
+the test suite boots a plain-text ledger app that shares nothing with
+the sample.
+
+## Long run (overnight passes)
 
 One crew run finishes in seconds, so an overnight log has to come from
 real scheduled work, not padding. Long-run mode runs drill passes on a
-schedule; each pass a new backup arrives, every backup in the manifest
-is re-verified from scratch, and the pass is checkpointed. Every drill
-in every pass runs as an Omega governed command, so each verdict in
-the log carries its Omega receipt id. Sleep between passes is logged
-plainly. Kill it mid-pass and restart — the pass resumes without
-redoing finished backups.
+schedule; each pass a new backup arrives and every backup is
+re-verified from scratch as an Omega governed command, checkpointed,
+with sleep between passes logged plainly.
 
 ```sh
-node src/cli.js --passes 7 --interval-min 60   # >=6h unattended
+node src/cli.js --passes 8 --interval-min 60   # >=6h unattended
 node src/cli.js --demo                          # 3 passes, 5s apart
 ```
 
-Caps bound the run: `--max-minutes` (wall clock, default 480) and
-`--max-verifications` (drill budget, default 500; verdicts are
-deterministic and use no model calls). SIGTERM/SIGINT stop gracefully
-after the current backup, leaving a resumable checkpoint. Outputs:
-`runs/long-run.log`, `runs/long-run-state.json`,
-`runs/long-run-report.md` / `.json`, updated after every pass.
-
-Disclosure: in this demo the arriving backup each pass is generated by
-the sample service. In production that file is the team's real backup
-job output, and `--no-arrive` turns generation off.
-
-Exit code is `0` when every backup proved good, `1` when any was
-refused, so Rumour can gate a pipeline or page a human.
-
-Outputs land in `runs/`:
-
-- `morning-report.md` / `morning-report.json` — the report
-- `night-shift.log` — timestamped crew log
-- `state.json` — checkpoint (safe to delete for a fresh run)
-- `verdict-<file>.json` — per-backup verdict with its Omega receipt id
-
-## Sample data disclosure
-
-The bundled sample is a small orders API (`sample-app/`) with a week of
-seeded backups, generated locally by `npm run seed` so the drill can be
-run end to end. The failures are planted the way real ones happen:
-
-| Backup | Planted state | Expected verdict |
-| --- | --- | --- |
-| `orders-2026-12-11.db` | healthy | PASS |
-| `orders-2026-12-12.db` | healthy | PASS |
-| `orders-2026-12-13.db` | truncated copy | FAIL — integrity check |
-| `orders-2026-12-14.db` | taken before a schema migration | FAIL — app refuses to boot |
-| `orders-2026-12-15.db` | dump skipped a table | FAIL — smoke query |
-| `orders-2026-12-16.db` | empty file (full disk) | FAIL — empty |
-| `orders-2026-12-17.db` | healthy, latest | PASS |
-
-Point Rumour at a real service by replacing the sample app with your own
-boot command and writing a manifest with the counts your backup job
-claims. The engine (`src/engine.js`) is app-agnostic: sandbox restore,
-boot, health, smoke, reconcile, verdict.
+Outputs land in `runs/`: `long-run.log`, `long-run-state.json`,
+`long-run-report.md` / `.json`, per-verdict JSON with Omega receipt
+ids, `audit.log` (hash-chained; editing any verdict breaks
+verification), and `repairs/` proposals. Exit code is `0` when every
+backup proved good, `1` when any was refused, so Rumour can gate a
+pipeline or page a human.
 
 ## Safety
 
 - Source backups are only ever read; restores happen on copies in fresh
   temp directories that are deleted afterwards.
 - Backup paths must stay inside the backups directory; traversal is
-  refused. Oversized backups are refused before any work happens.
-- The app child process gets a minimal environment (no inherited
-  secrets), binds to `127.0.0.1` only, and is killed on every path.
-- Secrets are never logged. `.env` is git-ignored; see `.env.example`.
+  refused. Oversized backups and checksum mismatches are refused
+  before any restore.
+- The app is spawned from an argv array (never a shell), gets a
+  minimal environment with no inherited secrets, has its output
+  capped, and is killed on every path.
+- Secrets are never logged or written to reports. `.env` is
+  git-ignored; see `.env.example`.
 
-## Built with
+## Honest limits
 
-- [Tirion](https://tirioncode.com) (Sonar's coding agent) as the main
-  build tool, with SonarQube checks on the code it writes.
-- [Omega](https://docs.futureagi.com/docs/omega/) (Future AGI) as the
-  agent runtime: governed commands, durable receipts, checkpointed crew.
-- Node.js built-ins only for the engine itself (`node:sqlite`, `node:http`,
-  `node:test`) — no runtime dependencies beyond Omega.
+- Restore test only; load, performance and multi-service restore
+  ordering are not measured or claimed.
+- The bundled demo is one sample app with seeded backups. A real team
+  supplies its own boot command, backups, manifest claims and smoke
+  checks through the config.
+- Repair proposals name the drift and the migration fix; a human
+  reviews and merges. Nothing auto-merges.
+- Tirion build session and SonarQube Cloud gate connection are pending
+  setup, as stated above. The code paths are built and tested; the
+  live connection is not claimed until it exists.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-## Point it at your own app
-
-Copy `rumour.config.example.json` to `rumour.config.json`: backup
-directory, app boot command (argv array, never a shell string), health
-path, smoke checks, and size/output caps. Validation is strict — unknown
-keys fail at startup. The manifest is optional; when present, claimed
-counts and sha256 are reconciled and a checksum mismatch is refused
-before any restore.
-
-## Repair proposals, not auto-merges
-
-When schema drift stops the app booting on a restored backup, Rumour
-writes a repair proposal (patch + PR description) under `runs/repairs/`.
-Nothing auto-merges. With `RUMOUR_TIRION=1` and Tirion configured, the
-proposal is handed to Tirion headless for review; without it, the
-proposal says so plainly.
-
-## Report depth and audit chain
-
-The morning report carries trend across passes, time-to-restore per
-backup, recovery-point (RPO) estimate from the newest proved-good
-backup, and refusals grouped by cause. Verdicts can be appended to a
-hash-chained audit log (`src/audit.js`); editing any entry breaks
-verification.
