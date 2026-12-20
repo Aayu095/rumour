@@ -57,9 +57,10 @@ this repo: it added the missing-backup refusal test in
 `test/rumour.test.js`, and the suite passes with it. That session
 covers that test, not the whole project — the rest of the codebase
 was written before Tirion was connected, as listed below. The
-SonarQube Cloud project is still pending connection, so repair
-proposals stay not ready until the gate is live — the report says so
-plainly instead of pretending.
+SonarQube Cloud is connected (organization `aayu095`, project
+`Aayu095_rumour`, Automatic Analysis on, gate "Sonar way" unchanged)
+and the quality gate on `main` **passes**:
+https://sonarcloud.io/project/overview?id=Aayu095_rumour
 
 Other AI tools used during development, as the event rules require
 listing: an AI coding assistant helped write and review parts of this
@@ -208,10 +209,9 @@ pipeline or page a human.
   checks through the config.
 - Repair proposals name the drift and the migration fix; a human
   reviews and merges. Nothing auto-merges.
-- A real Tirion session has run against this repo (see above); the
-  SonarQube Cloud gate connection is still pending setup. The code
-  paths are built and tested; the live gate is not claimed until it
-  exists.
+- A real Tirion session has run against this repo (see above), and
+  the SonarQube Cloud quality gate on `main` passes (gate "Sonar way",
+  unchanged): https://sonarcloud.io/project/overview?id=Aayu095_rumour
 
 ## Changelog, contributing, security
 

@@ -46,7 +46,7 @@
   "sonar": {
     "branch": "main",
     "host": "https://sonarcloud.io",
-    "projectKey": null,
+    "projectKey": "Aayu095_rumour",
     "tokenEnv": "SONAR_TOKEN"
   },
   "tirion": {

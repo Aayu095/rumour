@@ -12,9 +12,9 @@ final read. Replace each `[ADD: …]` placeholder before submitting.
 - [ ] Site link live and checked in a signed-out browser.
 - [ ] Repo public, README proof numbers match the long-run report
       (8 passes, 132 drills, 100 proved, 32 refused, 132 receipts).
-- [ ] SonarQube Cloud gate: connect if possible before the deadline; if
-      still pending at submit time, the honest wording below stands —
-      do not upgrade the claim without a live gate pass.
+- [x] SonarQube Cloud gate: connected (org `aayu095`, project
+      `Aayu095_rumour`, Automatic Analysis on, gate "Sonar way"
+      unchanged) and passing on `main`: https://sonarcloud.io/project/overview?id=Aayu095_rumour
 - [ ] Tirion + Omega feedback pasted into the form's feedback fields.
 - [ ] Social posts published only after explicit go-ahead, with evidence
       images attached.
@@ -80,11 +80,11 @@ each is load-bearing, not decoration)
 > drift is reported but never repaired.
 >
 > SonarQube (Sonar) guards the gate: a repair proposal is marked ready
-> only when the SonarQube quality gate passes through its API. Honest
-> status: the SonarQube Cloud project connection is still pending, so
-> proposals stay not ready until the gate is live — the report says so
-> plainly instead of pretending. An unconfigured gate is never reported
-> as a pass.
+> only when the SonarQube quality gate passes through its API. The
+> SonarQube Cloud project is connected (Automatic Analysis on, gate
+> "Sonar way" unchanged) and the gate on `main` passes:
+> https://sonarcloud.io/project/overview?id=Aayu095_rumour
+> An unconfigured gate is still never reported as a pass.
 
 **Proof / results**
 
@@ -130,8 +130,7 @@ each is load-bearing, not decoration)
 
 **What's next**
 
-> Connect the SonarQube Cloud gate so repair proposals can turn ready;
-> adapters for Postgres/MySQL restore commands beyond the sample SQLite
+> Adapters for Postgres/MySQL restore commands beyond the sample SQLite
 > service; scheduled runs as a service with the morning report delivered
 > to Slack/Discord (webhook alerts are already wired).
 
@@ -168,10 +167,9 @@ Bracketed notes are prompts to confirm, not text to submit.
 > that was slow, unclear, or needed a retry in that session]. One
 > request: a machine-readable result (files changed, tests run, exit
 > status) from headless runs would make it much easier to gate proposals
-> automatically — today I parse around the session output. Honest note:
-> my SonarQube Cloud gate connection is still pending, so I could not
-> yet exercise the full Tirion → quality-gate path live; the code path
-> is built and tested, and proposals stay not ready until the gate is.
+> automatically — today I parse around the session output. The
+> SonarQube Cloud gate is connected and passing on `main`
+> (https://sonarcloud.io/project/overview?id=Aayu095_rumour), so proposals can turn ready through the live gate.
 
 ## Social drafts — DO NOT POST without explicit go-ahead
 
@@ -204,8 +202,8 @@ match the README at posting time.
 > 4/ Kill it mid-run and it resumes from the checkpoint, skipping
 > finished backups. When schema drift breaks the boot, @SonarSource
 > Tirion writes the fix as a proposal — a human merges, nothing
-> auto-merges. (SonarQube gate connection still pending; proposals stay
-> not ready until it's live. No pretending.)
+> auto-merges, and only once the SonarQube quality gate passes —
+> it does on `main`: https://sonarcloud.io/project/overview?id=Aayu095_rumour
 
 > 5/ Morning report: 100 proved good, 32 refused — truncated copy, stale
 > schema, missing table, empty file — with reasons, before they
@@ -236,9 +234,9 @@ match the README at posting time.
 > enforced in code. When schema drift stops the app booting on a
 > restored backup, Sonar's Tirion writes the fix as a proposal for a
 > human; nothing auto-merges, and a proposal turns ready only when the
-> SonarQube quality gate passes. Honest status: that gate connection is
-> still pending, so proposals stay not ready until it is live — the
-> report says so instead of pretending.
+> SonarQube quality gate passes. The gate is connected (Automatic
+> Analysis on, "Sonar way" unchanged) and passing on `main`:
+> https://sonarcloud.io/project/overview?id=Aayu095_rumour
 >
 > Proof from the long run: 8 hourly passes over 6h 55m, 132 restore
 > drills, 100 backups proved good, 32 refused, 132 Omega receipts.
