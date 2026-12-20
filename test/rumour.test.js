@@ -154,6 +154,11 @@ test('long run: scheduled passes, new backup arrives each pass, all re-verified'
     }
   }
   assert.ok(log.includes('omega receipt'));
+  // The finished long run carries Reporter narration over the last
+  // pass (template here: no Gemini configured in the test).
+  assert.equal(report.narration.source, 'template');
+  assert.ok(report.narration.text.includes('10 backups: 6 proved good'));
+  assert.ok(readFileSync(join(runsDir, 'long-run-report.md'), 'utf8').includes('Morning narration'));
 });
 
 test('long run: verification budget cap stops the run honestly', async () => {
@@ -193,4 +198,11 @@ test('long run: a stray backup file left by an earlier attempt does not crash th
   assert.equal(readFileSync(join(dir, 'orders-2026-12-18.db'), 'utf8'), 'stray file from an earlier attempt');
   const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8'));
   assert.ok(manifest.backups.some((b) => b.file === 'orders-2026-12-19.db'));
+});
+
+test('missing backup file is refused, never passed', async () => {
+  const entry = { file: 'orders-2099-01-01.db', claimed: null };
+  const verdict = await verifyBackup({ backupsDir, entry });
+  assert.equal(verdict.verdict, 'FAIL');
+  assert.equal(verdict.code, 'MISSING');
 });

@@ -51,12 +51,15 @@ The closed loop: **finding → Tirion fix → SonarQube gate → proposal →
 human merges.**
 
 Honest status: the Omega crew is live and every number below carries
-its receipts. The Tirion repair call and the SonarQube gate check are
-built and tested, but a real Tirion build session and a connected
-SonarQube Cloud project are still pending setup (model key in Tirion's
-protected storage, public repo import). Until then proposals are
-written without Tirion and stay not ready — the report says so plainly
-instead of pretending.
+its receipts. Tirion is authenticated (GitHub Copilot sign-in) and a
+real headless Tirion session (`tirion --prompt`, gpt-4o) has edited
+this repo: it added the missing-backup refusal test in
+`test/rumour.test.js`, and the suite passes with it. That session
+covers that test, not the whole project — the rest of the codebase
+was written before Tirion was connected, as listed below. The
+SonarQube Cloud project is still pending connection, so repair
+proposals stay not ready until the gate is live — the report says so
+plainly instead of pretending.
 
 Other AI tools used during development, as the event rules require
 listing: an AI coding assistant helped write and review parts of this
@@ -180,9 +183,10 @@ pipeline or page a human.
   checks through the config.
 - Repair proposals name the drift and the migration fix; a human
   reviews and merges. Nothing auto-merges.
-- Tirion build session and SonarQube Cloud gate connection are pending
-  setup, as stated above. The code paths are built and tested; the
-  live connection is not claimed until it exists.
+- A real Tirion session has run against this repo (see above); the
+  SonarQube Cloud gate connection is still pending setup. The code
+  paths are built and tested; the live gate is not claimed until it
+  exists.
 
 ## License
 

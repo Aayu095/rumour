@@ -25,6 +25,7 @@ import { crewRoster, requireOmegaReceipt, writeEffectiveConfig } from './crew.js
 import { loadConfig, mergeConfig } from './config.js';
 import { appendAudit, verifyAudit } from './audit.js';
 import { proposeRepair, isDriftFailure } from './repair.js';
+import { narrate } from './narrate.js';
 import { arriveBackup } from './arrive.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -77,7 +78,7 @@ export async function runLongRun({
   const deadline = Date.now() + maxMinutes * 60_000;
   writeLog('scout', `long run ${resumed ? 'resumed' : 'started'}: up to ${passes} passes, interval ${Math.round(intervalMs / 1000)}s, cap ${maxMinutes} min / ${maxVerifications} verifications`);
 
-  const writeReport = () => {
+  const writeReport = (narration = null) => {
     const last = state.passes.at(-1);
     const report = {
       generatedAt: stamp(), startedAt: state.startedAt, finishedAt: state.finishedAt,
@@ -88,6 +89,7 @@ export async function runLongRun({
         passed: Object.values(last.results).filter((r) => r.verdict === 'PASS').length,
         failed: Object.values(last.results).filter((r) => r.verdict === 'FAIL').length } : null,
       passes: state.passes,
+      narration,
       caps: { maxVerifications, maxMinutes, usedVerifications: state.verifications },
       audit: verifyAudit(join(runsDir, 'audit.log')),
       honesty: [
@@ -100,6 +102,8 @@ export async function runLongRun({
     const lines = ['# Rumour — long-run report', '', '> Your backup is a rumour until it boots.', '',
       `Passes completed: **${report.passesCompleted}**, verifications: **${report.totalVerifications}**.`,
       report.latestPass ? `Latest pass ${report.latestPass.pass}: ${report.latestPass.passed} proved good, ${report.latestPass.failed} refused, of ${report.latestPass.checked} checked.` : '',
+      ...(narration ? ['', '## Morning narration', '', narration.text, '',
+        `_Narration: ${narration.source === 'gemini' ? `Gemini (${narration.model}) summarising final verdicts; verdicts are deterministic and never model-decided` : 'template (Gemini narration unavailable or disabled)'}_`] : []),
       '', '## What this does not claim', '', ...report.honesty.map((h) => `- ${h}`), '',
       `Started ${report.startedAt}, report generated ${report.generatedAt}.`, ''];
     writeFileSync(join(runsDir, 'long-run-report.md'), lines.join('\n'));
@@ -175,7 +179,28 @@ export async function runLongRun({
 
   if (!state.stoppedReason) state.finishedAt = stamp();
   save(statePath, state);
-  const report = writeReport();
+  // Final report carries the Reporter narration over the last pass:
+  // Gemini words when configured, template otherwise. It summarises
+  // verdicts that are already final; it never decides one, and a
+  // narration failure falls back inside narrate() instead of
+  // endangering a completed run.
+  let narration = null;
+  if (state.finishedAt) {
+    const last = state.passes.at(-1);
+    const results = Object.values(last?.results || {});
+    narration = await narrate({
+      summary: {
+        checked: results.length,
+        passed: results.filter((r) => r.verdict === 'PASS').length,
+        failed: results.filter((r) => r.verdict === 'FAIL').length,
+        latestBackup: last?.arrived ? results.find((r) => r.file === last.arrived) || null : null,
+      },
+      results,
+      resumedFromCheckpoint: resumed,
+    }, cfg, { fetchImpl });
+    writeLog('reporter', `morning narration: ${narration.source}${narration.model ? ` (${narration.model})` : ''}`);
+  }
+  const report = writeReport(narration);
   if (state.finishedAt) {
     const last = state.passes.at(-1);
     report.repairs = [];
@@ -183,6 +208,7 @@ export async function runLongRun({
       const proposal = await proposeRepair({ verdict, outDir: join(runsDir, 'repairs'), config: cfg, fetchImpl });
       if (proposal) report.repairs.push({ file: verdict.file, ready: proposal.ready, gate: proposal.gate.status });
     }
+    save(join(runsDir, 'long-run-report.json'), report);
     if (report.repairs.length) writeLog('reporter', `repair proposals: ${report.repairs.map((r) => `${r.file} ${r.ready ? 'READY' : 'not ready'}`).join(', ')}; nothing auto-merged`);
   }
   writeLog('reporter', `long run ${state.finishedAt ? 'finished' : 'stopped'}: ${report.passesCompleted} passes, ${report.totalVerifications} verifications${state.stoppedReason ? ` (${state.stoppedReason})` : ''}`);
