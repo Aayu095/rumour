@@ -93,7 +93,7 @@ button.replay:hover{border-color:var(--accent);color:var(--accent)}
 .rowline.working .file{color:var(--paper)}
 .rowline.working .stage{color:var(--accent)}
 @media(max-width:700px){.rowline .stage{display:none}}
-.passes{margin-top:44px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end}
+.passes{margin-top:44px;display:grid;grid-template-columns:repeat(8,1fr);gap:10px;align-items:end}
 .passbar .bar{background:#1c1c1a;position:relative;height:120px}
 .passbar .fill{position:absolute;left:0;right:0;background:var(--paper);transform-origin:bottom;animation:grow 1.2s cubic-bezier(.16,1,.3,1) both}
 .passbar .failfill{position:absolute;bottom:0;left:0;right:0;background:var(--accent);transform-origin:bottom;animation:grow 1.2s cubic-bezier(.16,1,.3,1) both}
@@ -168,13 +168,13 @@ footer .big em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var
 </div>
 
 <div class="proof"><div class="wrap"><div class="grid">
-  <div class="cell"><div class="num" data-count="112">0</div>
-    <div class="lab">Restore drills run<br>7 hourly passes, 19 Dec</div></div>
-  <div class="cell"><div class="num" data-count="84">0</div>
+  <div class="cell"><div class="num" data-count="132">0</div>
+    <div class="lab">Restore drills run<br>8 hourly passes · 6h 55m, 19 Dec</div></div>
+  <div class="cell"><div class="num" data-count="100">0</div>
     <div class="lab">Backups proved good<br>app booted, counts matched</div></div>
-  <div class="cell"><div class="num"><em data-count="28">0</em></div>
+  <div class="cell"><div class="num"><em data-count="32">0</em></div>
     <div class="lab">Refused, with reasons<br>corrupt · stale · missing · empty</div></div>
-  <div class="cell"><div class="num" data-count="112">0</div>
+  <div class="cell"><div class="num" data-count="132">0</div>
     <div class="lab">Omega receipts<br>one per verdict, no exceptions</div></div>
 </div></div></div>
 
@@ -182,13 +182,13 @@ footer .big em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var
   <div class="sec-head reveal"><h2>Last night,<br><em>seen working</em></h2>
     <div class="no">01 — THE DRILL</div></div>
   <div class="drill-top">
-    <div class="mono">PASS 7 · 19 BACKUPS · RESTORE → BOOT → RECONCILE → VERDICT</div>
+    <div class="mono">PASS 8 · 20 BACKUPS · RESTORE → BOOT → RECONCILE → VERDICT</div>
     <button class="replay" id="replay" type="button">Replay the pass</button>
   </div>
   <div class="rows mono" id="rows" aria-label="Latest drill pass results"></div>
-  <div class="passes" id="passes" aria-label="Seven hourly passes"></div>
+  <div class="passes" id="passes" aria-label="Eight hourly passes"></div>
   <p class="mono" style="margin-top:18px;font-size:11px;color:var(--dim);letter-spacing:.06em;line-height:1.8">
-    REAL RUN DATA, 19 DEC 2026, 13:37–19:35 IST. SAMPLE ORDERS SERVICE WITH SEEDED BACKUPS —
+    REAL RUN DATA, 19 DEC 2026, 13:37–20:32 IST · 6H 55M. SAMPLE ORDERS SERVICE WITH SEEDED BACKUPS —
     THE FOUR REFUSALS ARE PLANTED THE WAY REAL ONES HAPPEN. SLEEP BETWEEN PASSES IS LOGGED, NOT DISGUISED AS WORK.</p>
 </div></section>
 
@@ -264,7 +264,7 @@ footer .big em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var
 </div></footer>
 
 <script>
-const PASS7 = [
+const PASS8 = [
   ["orders-2026-12-11.db","PASS","booted · counts reconciled · 163ms"],
   ["orders-2026-12-12.db","PASS","booted · counts reconciled · 208ms"],
   ["orders-2026-12-13.db","FAIL","integrity check failed"],
@@ -283,18 +283,19 @@ const PASS7 = [
   ["orders-2026-12-26.db","PASS","booted · counts reconciled · 161ms"],
   ["orders-2026-12-27.db","PASS","booted · counts reconciled · 162ms"],
   ["orders-2026-12-28.db","PASS","booted · counts reconciled · 160ms"],
-  ["orders-2026-12-29.db","PASS","booted · counts reconciled · 162ms"]
+  ["orders-2026-12-29.db","PASS","booted · counts reconciled · 162ms"],
+  ["orders-2026-12-30.db","PASS","booted · counts reconciled"]
 ];
-const PASSES = [[13,9],[14,10],[15,11],[16,12],[17,13],[18,14],[19,15]];
+const PASSES = [[13,9],[14,10],[15,11],[16,12],[17,13],[18,14],[19,15],[20,16]];
 const rowsEl = document.getElementById("rows");
-rowsEl.innerHTML = PASS7.map(([f,v]) =>
+rowsEl.innerHTML = PASS8.map(([f,v]) =>
   `<div class="rowline"><span class="file">${f}</span>` +
   `<span class="stage">queued</span>` +
   `<span class="stamp ${v.toLowerCase()}">${v === "PASS" ? "PROVED" : "REFUSED"}</span></div>`).join("");
 const passesEl = document.getElementById("passes");
 passesEl.innerHTML = PASSES.map(([checked,passed],i) =>
-  `<div class="passbar"><div class="bar"><div class="fill" data-h="${passed/19*100}" style="bottom:${(checked-passed)/19*100}%;height:${passed/19*100}%"></div>` +
-  `<div class="failfill" style="height:${(checked-passed)/19*100}%"></div></div>` +
+  `<div class="passbar"><div class="bar"><div class="fill" data-h="${passed/20*100}" style="bottom:${(checked-passed)/20*100}%;height:${passed/20*100}%"></div>` +
+  `<div class="failfill" style="height:${(checked-passed)/20*100}%"></div></div>` +
   `<div class="cap"><b>${passed}/${checked}</b>pass ${i+1}</div></div>`).join("");
 
 let timers = [];
