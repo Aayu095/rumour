@@ -5,3 +5,5 @@ runs/state.json
 runs/state.json.tmp
 *.db-journal
 rumour.config.json
+
+.vercel/

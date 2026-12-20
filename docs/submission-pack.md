@@ -110,7 +110,7 @@ each is load-bearing, not decoration)
 
 **Live site / demo link**
 
-> [ADD: deployed site URL, checked signed-out]
+> https://rumour-ebon.vercel.app
 
 **Tech stack**
 
@@ -247,6 +247,7 @@ match the README at posting time.
 >
 > Repo: https://github.com/Aayu095/rumour
 > Demo: [ADD: video URL]
+> Site: https://rumour-ebon.vercel.app
 >
 > @SonarSource @FutureAGI_ @WeMakeDevs
 >
