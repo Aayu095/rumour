@@ -1,1 +1,11 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"outputDirectory":"site"}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "outputDirectory": "site",
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 60,
+      "includeFiles": "{backups/**,src/**,sample-app/**}"
+    }
+  }
+}
