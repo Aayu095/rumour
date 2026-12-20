@@ -1,18 +1,52 @@
+#!/usr/bin/env node
 // Rumour CLI.
-//   node src/cli.js                          one crew run
-//   node src/cli.js --passes 7 --interval-min 60
-//       honest long run: 7 scheduled drill passes an hour apart
+//   rumour                                   one crew run
+//   rumour --passes 8 --interval-min 60
+//       honest long run: 8 scheduled drill passes an hour apart
 //       (>=6h unattended), new backup arrives each pass, every backup
 //       re-verified from scratch, checkpointed, capped.
-//   node src/cli.js --demo                   short demo: 3 passes, 5s apart
+//   rumour --demo                            short demo: 3 passes, 5s apart
 // Options: --config FILE --backups DIR --runs DIR --delay-ms N --passes N
 //          --interval-min N --interval-sec N --max-minutes N
 //          --max-verifications N --no-arrive
 // Exit code 0 when the latest pass proved every backup good, else 1.
 import { runCrew } from './crew.js';
 import { runLongRun } from './longrun.js';
+import pkg from '../package.json' with { type: 'json' };
 
 const args = process.argv.slice(2);
+
+if (args.includes('--help') || args.includes('-h')) {
+  console.log(`rumour ${pkg.version} — your backup is a rumour until it boots.
+
+Usage:
+  rumour [options]                          one restore-drill crew run
+  rumour --passes N --interval-min N        scheduled overnight passes
+  rumour --demo                             short demo: 3 passes, 5s apart
+
+Options:
+  --config FILE          config file (default: rumour.config.json in the
+                         package root; paths resolve relative to the config)
+  --backups DIR          backups directory override
+  --runs DIR             output directory override (reports, verdicts, audit)
+  --delay-ms N           delay between backups in a single run (default 0)
+  --passes N             number of scheduled passes (long-run mode)
+  --interval-min N       minutes between passes (default 60)
+  --interval-sec N       seconds between passes (overrides --interval-min)
+  --max-minutes N        wall-clock cap for the long run (default 480)
+  --max-verifications N  verification cap for the long run (default 500)
+  --no-arrive            do not generate an arriving backup each pass
+  --help, -h             show this help
+  --version, -v          show version
+
+Exit code: 0 when every backup in the latest pass proved good, else 1.
+Docs: https://github.com/Aayu095/rumour#readme`);
+  process.exit(0);
+}
+if (args.includes('--version') || args.includes('-v')) {
+  console.log(pkg.version);
+  process.exit(0);
+}
 const opt = (name, fallback) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : fallback;

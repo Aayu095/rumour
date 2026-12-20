@@ -72,16 +72,17 @@ a verdict.
 
 ## Proof, with caveats
 
-From the long run on 19 Dec 2026 (`runs/long-run-report.md`), seven
-hourly drill passes over the bundled sample orders service:
+From the long run on 19 Dec 2026 (`runs/long-run-report.md`), eight
+hourly drill passes over 6h 55m against the bundled sample orders
+service:
 
-- **112 restore drills**: 84 backups proved good, 28 refused.
-- **112 Omega receipts** — one per verdict, no exceptions.
-- Latest pass: 19 backups checked, 15 proved good, 4 refused
+- **132 restore drills**: 100 backups proved good, 32 refused.
+- **132 Omega receipts** — one per verdict, no exceptions.
+- Latest pass: 20 backups checked, 16 proved good, 4 refused
   (truncated copy, stale schema, missing table, empty file).
 - Pull-the-plug is tested: kill the crew mid-run, restart, finished
   backups are skipped from the checkpoint.
-- **32 tests pass** (`npm test`): engine, foreign-app config, crew,
+- **33 tests pass** (`npm test`): engine, foreign-app config, crew,
   pull-the-plug, long run, audit chain, alerts, SonarQube gate, and
   the finding → Tirion → gate loop, and Gemini narration with
   template fallback.
@@ -93,22 +94,44 @@ file is your backup job's output, and `--no-arrive` turns generation
 off). Sleep between passes is logged as sleep, not disguised as work.
 Load was not measured.
 
-## Quick start (demo)
+## Install
 
-Requires Node.js 22.18 or later. No other services.
+Requires Node.js 22.18 or later. No other services for the demo.
+
+Clone and link the `rumour` command onto your PATH:
 
 ```sh
+git clone https://github.com/Aayu095/rumour.git
+cd rumour
 npm install
+npm link         # exposes this checkout as `rumour`
+rumour --help
+```
+
+Or run it straight from GitHub without cloning:
+
+```sh
+npx github:Aayu095/rumour --help
+npx github:Aayu095/rumour --config /path/to/rumour.config.json
+```
+
+Paths in a config file resolve relative to that file, so the `npx` form
+can drill your own app and backups from anywhere. The bundled demo below
+needs the clone, because seeding writes sample backups into the checkout.
+
+## Quick start (demo)
+
+```sh
 npm run seed     # create a week of sample backups + manifest
-npm start        # run the night crew once
-npm test         # 26 tests
+rumour           # run the night crew once (or: npm start)
+npm test         # 33 tests
 ```
 
 Try the pull-the-plug test yourself:
 
 ```sh
-node src/cli.js --delay-ms 700   # kill it halfway
-node src/cli.js                  # resumes where it stopped
+rumour --delay-ms 700   # kill it halfway
+rumour                  # resumes where it stopped
 ```
 
 The site in `site/index.html` is a single self-contained page showing
@@ -150,9 +173,11 @@ re-verified from scratch as an Omega governed command, checkpointed,
 with sleep between passes logged plainly.
 
 ```sh
-node src/cli.js --passes 8 --interval-min 60   # >=6h unattended
-node src/cli.js --demo                          # 3 passes, 5s apart
+rumour --passes 8 --interval-min 60   # >=6h unattended
+rumour --demo                          # 3 passes, 5s apart
 ```
+
+(`node src/cli.js …` works identically from a checkout.)
 
 Outputs land in `runs/`: `long-run.log`, `long-run-state.json`,
 `long-run-report.md` / `.json`, per-verdict JSON with Omega receipt
@@ -187,6 +212,13 @@ pipeline or page a human.
   SonarQube Cloud gate connection is still pending setup. The code
   paths are built and tested; the live gate is not claimed until it
   exists.
+
+## Changelog, contributing, security
+
+Release notes live in [CHANGELOG.md](CHANGELOG.md). Contributions are
+welcome — start with [CONTRIBUTING.md](CONTRIBUTING.md), including the
+invariants that keep Rumour honest. Suspected vulnerabilities go through
+[SECURITY.md](SECURITY.md), privately, not the public issue tracker.
 
 ## License
 
