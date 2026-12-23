@@ -1,0 +1,58 @@
+{
+  "backupsDir": "/home/hatch/workspace/night-shift/rumour/backups",
+  "manifest": "manifest.json",
+  "backupPattern": ".db",
+  "integrity": "sqlite",
+  "app": {
+    "command": null,
+    "cwd": null,
+    "healthPath": "/health",
+    "readyPattern": "READY (\\d+)",
+    "bootTimeoutMs": 10000,
+    "dataEnv": "DB_PATH",
+    "portEnv": "PORT",
+    "port": 0,
+    "env": {}
+  },
+  "smokeChecks": [
+    {
+      "path": "/orders/count",
+      "counts": true
+    },
+    {
+      "path": "/orders?limit=3"
+    }
+  ],
+  "limits": {
+    "maxBackupBytes": 52428800,
+    "maxOutputBytes": 65536,
+    "maxVerifications": 500,
+    "maxMinutes": 480
+  },
+  "alerts": {
+    "webhookEnv": "RUMOUR_WEBHOOK_URL",
+    "onFailureOnly": false
+  },
+  "tirion": {
+    "enabled": false,
+    "command": [
+      "tirion"
+    ]
+  },
+  "sonar": {
+    "host": "https://sonarcloud.io",
+    "projectKey": null,
+    "branch": "main",
+    "tokenEnv": "SONAR_TOKEN"
+  },
+  "narration": {
+    "enabled": true,
+    "model": "gemini-2.5-flash",
+    "apiKeyEnv": "GEMINI_API_KEY",
+    "helper": [
+      "python3",
+      "/home/hatch/workspace/custom-connectors/custom.google-gemini/bin/generate.py"
+    ],
+    "timeoutMs": 30000
+  }
+}

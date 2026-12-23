@@ -1,0 +1,15 @@
+{
+  "file": "orders-2026-12-13.db",
+  "verdict": "FAIL",
+  "code": "CORRUPT",
+  "reason": "database integrity check failed on the restored copy",
+  "detail": "database disk image is malformed",
+  "counts": null,
+  "claimed": {
+    "customers": 47,
+    "orders": 235,
+    "orderItems": 467,
+    "revenueCents": 32074796
+  },
+  "ms": 5
+}

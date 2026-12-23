@@ -7,3 +7,5 @@ runs/state.json.tmp
 rumour.config.json
 
 .vercel/
+
+*.log

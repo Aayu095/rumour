@@ -1,0 +1,1 @@
+First attempt started 2026-12-18T19:56:57Z (01:26 IST 19 Dec), pass 1 completed, then the host restarted around 20:25Z and the process died during the sleep before pass 2. Archived unchanged at ~20:40Z; a fresh continuous run was started instead so the qualifying 6-hour log has no dead gap. Nothing backfilled.

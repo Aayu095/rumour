@@ -1,0 +1,6 @@
+# Rumour repair proposal for orders-2026-12-14.db
+# Failure: BOOT_FAILED — database open failed: no such table: meta
+-- The restored backup predates the migration that created "meta".
+-- Ship the migration with the backup job, or backfill before restore:
+-- CREATE TABLE IF NOT EXISTS meta (...); -- fill from the app migration, do not guess columns.
+-- Guardrail: apply only on a restored copy, re-run the drill, merge only after SonarQube gate passes.

@@ -1,0 +1,19 @@
+{
+  "file": "orders-2026-12-15.db",
+  "code": "SMOKE_FAILED",
+  "autoMerged": false,
+  "ready": false,
+  "loop": "finding -> Tirion fix -> SonarQube gate -> proposal",
+  "tirion": {
+    "configured": false,
+    "ok": false,
+    "note": "Tirion not configured (run tirion auth, then set tirion.enabled in rumour.config.json); proposal written without it."
+  },
+  "sonarGate": {
+    "configured": false,
+    "ok": false,
+    "status": "UNCONFIGURED",
+    "detail": "SonarQube project not configured (set sonar.projectKey after importing the repo into SonarQube Cloud)"
+  },
+  "blockedBy": "sonarqube-not-configured"
+}

@@ -1,0 +1,402 @@
+{
+  "startedAt": "2026-12-18T20:38:17.251Z",
+  "finishedAt": null,
+  "stoppedReason": "graceful stop requested",
+  "passes": [
+    {
+      "pass": 1,
+      "startedAt": "2026-12-18T20:38:17.256Z",
+      "finishedAt": "2026-12-18T20:38:18.097Z",
+      "arrived": "orders-2026-12-19.db",
+      "results": {
+        "orders-2026-12-11.db": {
+          "file": "orders-2026-12-11.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "claimed": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "ms": 155,
+          "checkedAt": "2026-12-18T20:38:17.423Z",
+          "pass": 1
+        },
+        "orders-2026-12-12.db": {
+          "file": "orders-2026-12-12.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "claimed": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "ms": 115,
+          "checkedAt": "2026-12-18T20:38:17.540Z",
+          "pass": 1
+        },
+        "orders-2026-12-13.db": {
+          "file": "orders-2026-12-13.db",
+          "verdict": "FAIL",
+          "code": "CORRUPT",
+          "reason": "database integrity check failed on the restored copy",
+          "detail": "database disk image is malformed",
+          "counts": null,
+          "claimed": {
+            "customers": 47,
+            "orders": 235,
+            "orderItems": 467,
+            "revenueCents": 32074796
+          },
+          "ms": 4,
+          "checkedAt": "2026-12-18T20:38:17.545Z",
+          "pass": 1
+        },
+        "orders-2026-12-14.db": {
+          "file": "orders-2026-12-14.db",
+          "verdict": "FAIL",
+          "code": "BOOT_FAILED",
+          "reason": "app refused to boot on the restored backup",
+          "detail": "database open failed: no such table: meta",
+          "counts": null,
+          "claimed": {
+            "customers": 49,
+            "orders": 260,
+            "orderItems": 510,
+            "revenueCents": 38743289
+          },
+          "ms": 91,
+          "checkedAt": "2026-12-18T20:38:17.637Z",
+          "pass": 1
+        },
+        "orders-2026-12-15.db": {
+          "file": "orders-2026-12-15.db",
+          "verdict": "FAIL",
+          "code": "SMOKE_FAILED",
+          "reason": "app booted but a smoke query failed",
+          "detail": "/orders/count returned 500",
+          "counts": null,
+          "claimed": {
+            "customers": 52,
+            "orders": 288,
+            "orderItems": 573,
+            "revenueCents": 37403943
+          },
+          "ms": 125,
+          "checkedAt": "2026-12-18T20:38:17.762Z",
+          "pass": 1
+        },
+        "orders-2026-12-16.db": {
+          "file": "orders-2026-12-16.db",
+          "verdict": "FAIL",
+          "code": "EMPTY",
+          "reason": "backup file is empty",
+          "detail": "",
+          "counts": null,
+          "claimed": {
+            "customers": 55,
+            "orders": 310,
+            "orderItems": 0,
+            "revenueCents": 0
+          },
+          "ms": 0,
+          "checkedAt": "2026-12-18T20:38:17.762Z",
+          "pass": 1
+        },
+        "orders-2026-12-17.db": {
+          "file": "orders-2026-12-17.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "claimed": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "ms": 109,
+          "checkedAt": "2026-12-18T20:38:17.872Z",
+          "pass": 1
+        },
+        "orders-2026-12-18.db": {
+          "file": "orders-2026-12-18.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 111,
+          "checkedAt": "2026-12-18T20:38:17.985Z",
+          "pass": 1
+        },
+        "orders-2026-12-19.db": {
+          "file": "orders-2026-12-19.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 108,
+          "checkedAt": "2026-12-18T20:38:18.094Z",
+          "pass": 1
+        }
+      }
+    },
+    {
+      "pass": 2,
+      "startedAt": "2026-12-19T02:51:52.248Z",
+      "finishedAt": "2026-12-19T02:51:53.303Z",
+      "arrived": "orders-2026-12-20.db",
+      "results": {
+        "orders-2026-12-11.db": {
+          "file": "orders-2026-12-11.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "claimed": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "ms": 195,
+          "checkedAt": "2026-12-19T02:51:52.458Z",
+          "pass": 2
+        },
+        "orders-2026-12-12.db": {
+          "file": "orders-2026-12-12.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "claimed": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "ms": 136,
+          "checkedAt": "2026-12-19T02:51:52.595Z",
+          "pass": 2
+        },
+        "orders-2026-12-13.db": {
+          "file": "orders-2026-12-13.db",
+          "verdict": "FAIL",
+          "code": "CORRUPT",
+          "reason": "database integrity check failed on the restored copy",
+          "detail": "database disk image is malformed",
+          "counts": null,
+          "claimed": {
+            "customers": 47,
+            "orders": 235,
+            "orderItems": 467,
+            "revenueCents": 32074796
+          },
+          "ms": 5,
+          "checkedAt": "2026-12-19T02:51:52.601Z",
+          "pass": 2
+        },
+        "orders-2026-12-14.db": {
+          "file": "orders-2026-12-14.db",
+          "verdict": "FAIL",
+          "code": "BOOT_FAILED",
+          "reason": "app refused to boot on the restored backup",
+          "detail": "database open failed: no such table: meta",
+          "counts": null,
+          "claimed": {
+            "customers": 49,
+            "orders": 260,
+            "orderItems": 510,
+            "revenueCents": 38743289
+          },
+          "ms": 106,
+          "checkedAt": "2026-12-19T02:51:52.709Z",
+          "pass": 2
+        },
+        "orders-2026-12-15.db": {
+          "file": "orders-2026-12-15.db",
+          "verdict": "FAIL",
+          "code": "SMOKE_FAILED",
+          "reason": "app booted but a smoke query failed",
+          "detail": "/orders/count returned 500",
+          "counts": null,
+          "claimed": {
+            "customers": 52,
+            "orders": 288,
+            "orderItems": 573,
+            "revenueCents": 37403943
+          },
+          "ms": 122,
+          "checkedAt": "2026-12-19T02:51:52.833Z",
+          "pass": 2
+        },
+        "orders-2026-12-16.db": {
+          "file": "orders-2026-12-16.db",
+          "verdict": "FAIL",
+          "code": "EMPTY",
+          "reason": "backup file is empty",
+          "detail": "",
+          "counts": null,
+          "claimed": {
+            "customers": 55,
+            "orders": 310,
+            "orderItems": 0,
+            "revenueCents": 0
+          },
+          "ms": 3,
+          "checkedAt": "2026-12-19T02:51:52.836Z",
+          "pass": 2
+        },
+        "orders-2026-12-17.db": {
+          "file": "orders-2026-12-17.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "claimed": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "ms": 102,
+          "checkedAt": "2026-12-19T02:51:52.939Z",
+          "pass": 2
+        },
+        "orders-2026-12-18.db": {
+          "file": "orders-2026-12-18.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 124,
+          "checkedAt": "2026-12-19T02:51:53.064Z",
+          "pass": 2
+        },
+        "orders-2026-12-19.db": {
+          "file": "orders-2026-12-19.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 119,
+          "checkedAt": "2026-12-19T02:51:53.184Z",
+          "pass": 2
+        },
+        "orders-2026-12-20.db": {
+          "file": "orders-2026-12-20.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 115,
+          "checkedAt": "2026-12-19T02:51:53.300Z",
+          "pass": 2
+        }
+      }
+    }
+  ],
+  "verifications": 19
+}

@@ -1,0 +1,20 @@
+{
+  "file": "orders-2026-12-19.db",
+  "verdict": "PASS",
+  "code": "OK",
+  "reason": "app booted on the restored backup and counts reconciled",
+  "detail": "",
+  "counts": {
+    "customers": 64,
+    "orders": 390,
+    "orderItems": 390,
+    "revenueCents": 18662856
+  },
+  "claimed": {
+    "customers": 64,
+    "orders": 390,
+    "orderItems": 390,
+    "revenueCents": 18662856
+  },
+  "ms": 151
+}

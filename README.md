@@ -223,3 +223,30 @@ invariants that keep Rumour honest. Suspected vulnerabilities go through
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Reading this repository later
+
+This repo is the complete backup of Rumour as built in December
+2026 for the WeMakeDevs Night Shift hackathon, including the run
+evidence. Start here:
+
+- `src/` — the product: `engine.js` runs a drill, `crew.js` is the
+  Omega agent crew and its receipt guardrail, `repair.js` hands
+  drift findings to Tirion, `sonar.js` checks the quality gate,
+  `report.js` writes the morning report, `cli.js` is the entry point.
+- `sample-app/` — the demo orders app that gets booted against each
+  restored backup; `backups/` holds its seeded backup databases and
+  `backups/manifest.json` records what each backup claims to contain.
+- `runs/` — evidence from real runs: per-backup verdict JSON files,
+  the overnight long-run report (`runs/long-run-report.md`: 8 passes,
+  132 verifications, 100 proved good, 32 refused), interrupted-run
+  checkpoints and repair proposals.
+- `site/` and `api/` — the live agent console and its server-side
+  restore-drill endpoints.
+- `test/` — the test suite; `docs/` — demo-video script and the
+  submission pack.
+
+To run it: `npm install`, copy `rumour.config.example.json` to
+`rumour.config.json`, then `node src/cli.js`. Secrets live only in
+`.env` (see `.env.example`) and are never stored in this repo; logs
+and `node_modules/` are likewise excluded and recreated locally.

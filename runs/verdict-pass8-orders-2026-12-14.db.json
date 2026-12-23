@@ -1,0 +1,15 @@
+{
+  "file": "orders-2026-12-14.db",
+  "verdict": "FAIL",
+  "code": "BOOT_FAILED",
+  "reason": "app refused to boot on the restored backup",
+  "detail": "database open failed: no such table: meta",
+  "counts": null,
+  "claimed": {
+    "customers": 49,
+    "orders": 260,
+    "orderItems": 510,
+    "revenueCents": 38743289
+  },
+  "ms": 83
+}

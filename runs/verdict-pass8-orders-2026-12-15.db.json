@@ -1,0 +1,15 @@
+{
+  "file": "orders-2026-12-15.db",
+  "verdict": "FAIL",
+  "code": "SMOKE_FAILED",
+  "reason": "app booted but a smoke query failed",
+  "detail": "/orders/count returned 500, expected 200",
+  "counts": null,
+  "claimed": {
+    "customers": 52,
+    "orders": 288,
+    "orderItems": 573,
+    "revenueCents": 37403943
+  },
+  "ms": 160
+}

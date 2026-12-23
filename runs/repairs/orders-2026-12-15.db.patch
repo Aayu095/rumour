@@ -1,0 +1,4 @@
+# Rumour repair proposal for orders-2026-12-15.db
+# Failure: SMOKE_FAILED — /orders/count returned 500, expected 200
+-- Diagnose boot failure against the restored copy; do not edit the source backup.
+-- Guardrail: apply only on a restored copy, re-run the drill, merge only after SonarQube gate passes.

@@ -1,0 +1,3080 @@
+{
+  "startedAt": "2026-12-19T08:06:57.205Z",
+  "finishedAt": "2026-12-19T15:02:28.606Z",
+  "stoppedReason": null,
+  "passes": [
+    {
+      "pass": 1,
+      "startedAt": "2026-12-19T08:06:57.207Z",
+      "finishedAt": "2026-12-19T08:07:01.058Z",
+      "arrived": "orders-2026-12-23.db",
+      "results": {
+        "orders-2026-12-11.db": {
+          "file": "orders-2026-12-11.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "claimed": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "ms": 176,
+          "omegaReceipt": "gtr_d9456c59-0b73-41cf-8849-c1b4d4e9c277",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T08:06:57.766Z",
+          "pass": 1
+        },
+        "orders-2026-12-12.db": {
+          "file": "orders-2026-12-12.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "claimed": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "ms": 173,
+          "omegaReceipt": "gtr_ad5fb40f-12e0-4047-a652-67cf43b16852",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T08:06:58.102Z",
+          "pass": 1
+        },
+        "orders-2026-12-13.db": {
+          "file": "orders-2026-12-13.db",
+          "verdict": "FAIL",
+          "code": "CORRUPT",
+          "reason": "database integrity check failed on the restored copy",
+          "detail": "database disk image is malformed",
+          "counts": null,
+          "claimed": {
+            "customers": 47,
+            "orders": 235,
+            "orderItems": 467,
+            "revenueCents": 32074796
+          },
+          "ms": 4,
+          "omegaReceipt": "gtr_37e839d4-8776-4b45-96cd-bbf50e3afb0c",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T08:06:58.201Z",
+          "pass": 1
+        },
+        "orders-2026-12-14.db": {
+          "file": "orders-2026-12-14.db",
+          "verdict": "FAIL",
+          "code": "BOOT_FAILED",
+          "reason": "app refused to boot on the restored backup",
+          "detail": "database open failed: no such table: meta",
+          "counts": null,
+          "claimed": {
+            "customers": 49,
+            "orders": 260,
+            "orderItems": 510,
+            "revenueCents": 38743289
+          },
+          "ms": 91,
+          "omegaReceipt": "gtr_88421da1-fd02-41e9-a8d6-85d5381bd69a",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T08:06:58.383Z",
+          "pass": 1
+        },
+        "orders-2026-12-15.db": {
+          "file": "orders-2026-12-15.db",
+          "verdict": "FAIL",
+          "code": "SMOKE_FAILED",
+          "reason": "app booted but a smoke query failed",
+          "detail": "/orders/count returned 500",
+          "counts": null,
+          "claimed": {
+            "customers": 52,
+            "orders": 288,
+            "orderItems": 573,
+            "revenueCents": 37403943
+          },
+          "ms": 150,
+          "omegaReceipt": "gtr_041b79c2-0153-4fe9-bd52-362712e8372a",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T08:06:58.693Z",
+          "pass": 1
+        },
+        "orders-2026-12-16.db": {
+          "file": "orders-2026-12-16.db",
+          "verdict": "FAIL",
+          "code": "EMPTY",
+          "reason": "backup file is empty",
+          "detail": "",
+          "counts": null,
+          "claimed": {
+            "customers": 55,
+            "orders": 310,
+            "orderItems": 0,
+            "revenueCents": 0
+          },
+          "ms": 0,
+          "omegaReceipt": "gtr_9b0b2c76-0f41-4e34-9ba6-a24e379a0809",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T08:06:58.785Z",
+          "pass": 1
+        },
+        "orders-2026-12-17.db": {
+          "file": "orders-2026-12-17.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "claimed": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "ms": 148,
+          "omegaReceipt": "gtr_f99092c0-206c-4a3d-b22d-c6918c842c37",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T08:06:59.091Z",
+          "pass": 1
+        },
+        "orders-2026-12-18.db": {
+          "file": "orders-2026-12-18.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 149,
+          "omegaReceipt": "gtr_05dc46bc-8e47-4edb-b380-df6aad5ab871",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T08:06:59.394Z",
+          "pass": 1
+        },
+        "orders-2026-12-19.db": {
+          "file": "orders-2026-12-19.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 156,
+          "omegaReceipt": "gtr_de49a4e6-c280-4f02-8868-decb9379b38c",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T08:06:59.796Z",
+          "pass": 1
+        },
+        "orders-2026-12-20.db": {
+          "file": "orders-2026-12-20.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 196,
+          "omegaReceipt": "gtr_ab195bc1-bd36-4279-883b-65405148f960",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T08:07:00.148Z",
+          "pass": 1
+        },
+        "orders-2026-12-21.db": {
+          "file": "orders-2026-12-21.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 152,
+          "omegaReceipt": "gtr_1fca6a38-d4d1-45bc-9eda-35306fc528ff",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T08:07:00.462Z",
+          "pass": 1
+        },
+        "orders-2026-12-22.db": {
+          "file": "orders-2026-12-22.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 150,
+          "omegaReceipt": "gtr_600e0d26-66d6-46d9-ba4b-05b555ac23d7",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T08:07:00.761Z",
+          "pass": 1
+        },
+        "orders-2026-12-23.db": {
+          "file": "orders-2026-12-23.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 147,
+          "omegaReceipt": "gtr_17784c3c-ce2c-43aa-8bd6-a72a1ba2a78b",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T08:07:01.056Z",
+          "pass": 1
+        }
+      }
+    },
+    {
+      "pass": 2,
+      "startedAt": "2026-12-19T09:02:07.657Z",
+      "finishedAt": "2026-12-19T09:02:11.824Z",
+      "arrived": "orders-2026-12-24.db",
+      "results": {
+        "orders-2026-12-11.db": {
+          "file": "orders-2026-12-11.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "claimed": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "ms": 173,
+          "omegaReceipt": "gtr_d5248176-5fed-4c60-87d9-7f646ab44dec",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T09:02:08.200Z",
+          "pass": 2
+        },
+        "orders-2026-12-12.db": {
+          "file": "orders-2026-12-12.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "claimed": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "ms": 174,
+          "omegaReceipt": "gtr_ec0a8a7e-d324-4011-bbbb-ad5b687f2968",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T09:02:08.547Z",
+          "pass": 2
+        },
+        "orders-2026-12-13.db": {
+          "file": "orders-2026-12-13.db",
+          "verdict": "FAIL",
+          "code": "CORRUPT",
+          "reason": "database integrity check failed on the restored copy",
+          "detail": "database disk image is malformed",
+          "counts": null,
+          "claimed": {
+            "customers": 47,
+            "orders": 235,
+            "orderItems": 467,
+            "revenueCents": 32074796
+          },
+          "ms": 4,
+          "omegaReceipt": "gtr_d0995c0c-84fc-4b58-aed3-3eb29eee57bc",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T09:02:08.657Z",
+          "pass": 2
+        },
+        "orders-2026-12-14.db": {
+          "file": "orders-2026-12-14.db",
+          "verdict": "FAIL",
+          "code": "BOOT_FAILED",
+          "reason": "app refused to boot on the restored backup",
+          "detail": "database open failed: no such table: meta",
+          "counts": null,
+          "claimed": {
+            "customers": 49,
+            "orders": 260,
+            "orderItems": 510,
+            "revenueCents": 38743289
+          },
+          "ms": 96,
+          "omegaReceipt": "gtr_d4e2d513-4a16-4179-8b74-81e1b8c9c389",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T09:02:08.841Z",
+          "pass": 2
+        },
+        "orders-2026-12-15.db": {
+          "file": "orders-2026-12-15.db",
+          "verdict": "FAIL",
+          "code": "SMOKE_FAILED",
+          "reason": "app booted but a smoke query failed",
+          "detail": "/orders/count returned 500",
+          "counts": null,
+          "claimed": {
+            "customers": 52,
+            "orders": 288,
+            "orderItems": 573,
+            "revenueCents": 37403943
+          },
+          "ms": 154,
+          "omegaReceipt": "gtr_d8df46e1-7a30-4251-a230-2f9e7a92cb1f",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T09:02:09.212Z",
+          "pass": 2
+        },
+        "orders-2026-12-16.db": {
+          "file": "orders-2026-12-16.db",
+          "verdict": "FAIL",
+          "code": "EMPTY",
+          "reason": "backup file is empty",
+          "detail": "",
+          "counts": null,
+          "claimed": {
+            "customers": 55,
+            "orders": 310,
+            "orderItems": 0,
+            "revenueCents": 0
+          },
+          "ms": 0,
+          "omegaReceipt": "gtr_57b2cb2f-494f-45dd-8779-3c19c04d8ba1",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T09:02:09.318Z",
+          "pass": 2
+        },
+        "orders-2026-12-17.db": {
+          "file": "orders-2026-12-17.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "claimed": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "ms": 149,
+          "omegaReceipt": "gtr_3beca37f-0272-40cb-a986-ecdafe76e2ed",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T09:02:09.613Z",
+          "pass": 2
+        },
+        "orders-2026-12-18.db": {
+          "file": "orders-2026-12-18.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 154,
+          "omegaReceipt": "gtr_938cf9e6-3038-4e82-a658-600351ace1fe",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T09:02:09.924Z",
+          "pass": 2
+        },
+        "orders-2026-12-19.db": {
+          "file": "orders-2026-12-19.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 173,
+          "omegaReceipt": "gtr_2b48d904-f17c-4487-ab29-3547f7435df4",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T09:02:10.258Z",
+          "pass": 2
+        },
+        "orders-2026-12-20.db": {
+          "file": "orders-2026-12-20.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 169,
+          "omegaReceipt": "gtr_6e3ceefd-e4b2-497c-a4d5-a635620bea8d",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T09:02:10.581Z",
+          "pass": 2
+        },
+        "orders-2026-12-21.db": {
+          "file": "orders-2026-12-21.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 160,
+          "omegaReceipt": "gtr_f8c2c1a2-6f20-47c5-a87e-8097d7a32bce",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T09:02:10.896Z",
+          "pass": 2
+        },
+        "orders-2026-12-22.db": {
+          "file": "orders-2026-12-22.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 156,
+          "omegaReceipt": "gtr_4a9e240d-aa27-41ab-859f-42bf950431ae",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T09:02:11.199Z",
+          "pass": 2
+        },
+        "orders-2026-12-23.db": {
+          "file": "orders-2026-12-23.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 164,
+          "omegaReceipt": "gtr_8b6182f5-7b29-42e6-b1aa-c1c13d0ec6fa",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T09:02:11.516Z",
+          "pass": 2
+        },
+        "orders-2026-12-24.db": {
+          "file": "orders-2026-12-24.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 154,
+          "omegaReceipt": "gtr_c727d0a1-c748-42b0-968c-70361759a54b",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T09:02:11.823Z",
+          "pass": 2
+        }
+      }
+    },
+    {
+      "pass": 3,
+      "startedAt": "2026-12-19T10:02:18.174Z",
+      "finishedAt": "2026-12-19T10:02:22.852Z",
+      "arrived": "orders-2026-12-25.db",
+      "results": {
+        "orders-2026-12-11.db": {
+          "file": "orders-2026-12-11.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "claimed": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "ms": 185,
+          "omegaReceipt": "gtr_23df8df8-1fe3-4084-ac98-ba416a446b76",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:18.750Z",
+          "pass": 3
+        },
+        "orders-2026-12-12.db": {
+          "file": "orders-2026-12-12.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "claimed": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "ms": 167,
+          "omegaReceipt": "gtr_00c298bd-8d4b-420d-a0a3-d3bcc735cd42",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:19.085Z",
+          "pass": 3
+        },
+        "orders-2026-12-13.db": {
+          "file": "orders-2026-12-13.db",
+          "verdict": "FAIL",
+          "code": "CORRUPT",
+          "reason": "database integrity check failed on the restored copy",
+          "detail": "database disk image is malformed",
+          "counts": null,
+          "claimed": {
+            "customers": 47,
+            "orders": 235,
+            "orderItems": 467,
+            "revenueCents": 32074796
+          },
+          "ms": 4,
+          "omegaReceipt": "gtr_0e40856d-c810-4b8e-b385-572cc6f40077",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T10:02:19.185Z",
+          "pass": 3
+        },
+        "orders-2026-12-14.db": {
+          "file": "orders-2026-12-14.db",
+          "verdict": "FAIL",
+          "code": "BOOT_FAILED",
+          "reason": "app refused to boot on the restored backup",
+          "detail": "database open failed: no such table: meta",
+          "counts": null,
+          "claimed": {
+            "customers": 49,
+            "orders": 260,
+            "orderItems": 510,
+            "revenueCents": 38743289
+          },
+          "ms": 137,
+          "omegaReceipt": "gtr_11fc8dbc-c984-4e8b-954d-7781ff3e2d4f",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T10:02:19.445Z",
+          "pass": 3
+        },
+        "orders-2026-12-15.db": {
+          "file": "orders-2026-12-15.db",
+          "verdict": "FAIL",
+          "code": "SMOKE_FAILED",
+          "reason": "app booted but a smoke query failed",
+          "detail": "/orders/count returned 500",
+          "counts": null,
+          "claimed": {
+            "customers": 52,
+            "orders": 288,
+            "orderItems": 573,
+            "revenueCents": 37403943
+          },
+          "ms": 145,
+          "omegaReceipt": "gtr_39707836-6fa5-4376-92df-1a7d6bde0355",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T10:02:19.774Z",
+          "pass": 3
+        },
+        "orders-2026-12-16.db": {
+          "file": "orders-2026-12-16.db",
+          "verdict": "FAIL",
+          "code": "EMPTY",
+          "reason": "backup file is empty",
+          "detail": "",
+          "counts": null,
+          "claimed": {
+            "customers": 55,
+            "orders": 310,
+            "orderItems": 0,
+            "revenueCents": 0
+          },
+          "ms": 0,
+          "omegaReceipt": "gtr_4d44fbb6-1665-44b0-88d1-949011ddd5a2",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T10:02:19.874Z",
+          "pass": 3
+        },
+        "orders-2026-12-17.db": {
+          "file": "orders-2026-12-17.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "claimed": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "ms": 158,
+          "omegaReceipt": "gtr_464a232a-c04d-4564-8679-b997900b46a7",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:20.193Z",
+          "pass": 3
+        },
+        "orders-2026-12-18.db": {
+          "file": "orders-2026-12-18.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 181,
+          "omegaReceipt": "gtr_a7d6dac2-e75f-4c4a-beb7-b6cc48d4373c",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:20.563Z",
+          "pass": 3
+        },
+        "orders-2026-12-19.db": {
+          "file": "orders-2026-12-19.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 175,
+          "omegaReceipt": "gtr_c9c2f4bb-e0a4-43c8-ab54-8f2d879ad41c",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:20.926Z",
+          "pass": 3
+        },
+        "orders-2026-12-20.db": {
+          "file": "orders-2026-12-20.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 156,
+          "omegaReceipt": "gtr_56f40daf-d7b5-44a6-93ba-9afd0a8b370f",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:21.246Z",
+          "pass": 3
+        },
+        "orders-2026-12-21.db": {
+          "file": "orders-2026-12-21.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 176,
+          "omegaReceipt": "gtr_70111a22-0bdd-4c39-85de-9de7ef1c9656",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:21.584Z",
+          "pass": 3
+        },
+        "orders-2026-12-22.db": {
+          "file": "orders-2026-12-22.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 155,
+          "omegaReceipt": "gtr_4be3956b-e8a6-40fc-8960-3055bab6c7b7",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:21.940Z",
+          "pass": 3
+        },
+        "orders-2026-12-23.db": {
+          "file": "orders-2026-12-23.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 152,
+          "omegaReceipt": "gtr_7024149a-83a7-425f-841d-d482d9f2fb5c",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:22.248Z",
+          "pass": 3
+        },
+        "orders-2026-12-24.db": {
+          "file": "orders-2026-12-24.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 150,
+          "omegaReceipt": "gtr_124655e5-e8b1-45a3-aa74-59e9b713b1a7",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:22.548Z",
+          "pass": 3
+        },
+        "orders-2026-12-25.db": {
+          "file": "orders-2026-12-25.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 146,
+          "omegaReceipt": "gtr_fdf9df86-b02f-4400-b656-6327440f0614",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T10:02:22.850Z",
+          "pass": 3
+        }
+      }
+    },
+    {
+      "pass": 4,
+      "startedAt": "2026-12-19T11:02:07.634Z",
+      "finishedAt": "2026-12-19T11:02:12.405Z",
+      "arrived": "orders-2026-12-26.db",
+      "results": {
+        "orders-2026-12-11.db": {
+          "file": "orders-2026-12-11.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "claimed": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "ms": 164,
+          "omegaReceipt": "gtr_83e6fc30-41f2-4490-ba98-7496fe08c1d2",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:08.093Z",
+          "pass": 4
+        },
+        "orders-2026-12-12.db": {
+          "file": "orders-2026-12-12.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "claimed": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "ms": 190,
+          "omegaReceipt": "gtr_2c83a96f-9add-4a12-8db5-a9b9d7ee98a5",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:08.432Z",
+          "pass": 4
+        },
+        "orders-2026-12-13.db": {
+          "file": "orders-2026-12-13.db",
+          "verdict": "FAIL",
+          "code": "CORRUPT",
+          "reason": "database integrity check failed on the restored copy",
+          "detail": "database disk image is malformed",
+          "counts": null,
+          "claimed": {
+            "customers": 47,
+            "orders": 235,
+            "orderItems": 467,
+            "revenueCents": 32074796
+          },
+          "ms": 4,
+          "omegaReceipt": "gtr_c4f53741-c39f-45a2-99a2-3343c377d540",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T11:02:08.538Z",
+          "pass": 4
+        },
+        "orders-2026-12-14.db": {
+          "file": "orders-2026-12-14.db",
+          "verdict": "FAIL",
+          "code": "BOOT_FAILED",
+          "reason": "app refused to boot on the restored backup",
+          "detail": "database open failed: no such table: meta",
+          "counts": null,
+          "claimed": {
+            "customers": 49,
+            "orders": 260,
+            "orderItems": 510,
+            "revenueCents": 38743289
+          },
+          "ms": 106,
+          "omegaReceipt": "gtr_37675f4d-8557-409f-9e31-321f96a1fd29",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T11:02:08.740Z",
+          "pass": 4
+        },
+        "orders-2026-12-15.db": {
+          "file": "orders-2026-12-15.db",
+          "verdict": "FAIL",
+          "code": "SMOKE_FAILED",
+          "reason": "app booted but a smoke query failed",
+          "detail": "/orders/count returned 500",
+          "counts": null,
+          "claimed": {
+            "customers": 52,
+            "orders": 288,
+            "orderItems": 573,
+            "revenueCents": 37403943
+          },
+          "ms": 143,
+          "omegaReceipt": "gtr_183e2dd9-1326-46b7-8788-e73696cf5d70",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T11:02:09.032Z",
+          "pass": 4
+        },
+        "orders-2026-12-16.db": {
+          "file": "orders-2026-12-16.db",
+          "verdict": "FAIL",
+          "code": "EMPTY",
+          "reason": "backup file is empty",
+          "detail": "",
+          "counts": null,
+          "claimed": {
+            "customers": 55,
+            "orders": 310,
+            "orderItems": 0,
+            "revenueCents": 0
+          },
+          "ms": 0,
+          "omegaReceipt": "gtr_3f130487-be2f-4f04-913e-e6e869e206f4",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T11:02:09.126Z",
+          "pass": 4
+        },
+        "orders-2026-12-17.db": {
+          "file": "orders-2026-12-17.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "claimed": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "ms": 172,
+          "omegaReceipt": "gtr_89afe437-18f2-4137-874e-671cff1349e6",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:09.450Z",
+          "pass": 4
+        },
+        "orders-2026-12-18.db": {
+          "file": "orders-2026-12-18.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 153,
+          "omegaReceipt": "gtr_8f267b98-e95c-4fbf-960b-59d3a5ea3ae7",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:09.763Z",
+          "pass": 4
+        },
+        "orders-2026-12-19.db": {
+          "file": "orders-2026-12-19.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 151,
+          "omegaReceipt": "gtr_b54b0145-1261-4650-8a8f-88ac1c4a97ad",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:10.068Z",
+          "pass": 4
+        },
+        "orders-2026-12-20.db": {
+          "file": "orders-2026-12-20.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 155,
+          "omegaReceipt": "gtr_c15b9988-a929-41be-ac81-3582e447b0ce",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:10.372Z",
+          "pass": 4
+        },
+        "orders-2026-12-21.db": {
+          "file": "orders-2026-12-21.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 156,
+          "omegaReceipt": "gtr_64bab0cc-ee24-407b-b8ea-96f65742d561",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:10.676Z",
+          "pass": 4
+        },
+        "orders-2026-12-22.db": {
+          "file": "orders-2026-12-22.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 157,
+          "omegaReceipt": "gtr_76bdb8a4-66f5-4a6f-a533-a8810b3cadd9",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:11.025Z",
+          "pass": 4
+        },
+        "orders-2026-12-23.db": {
+          "file": "orders-2026-12-23.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 163,
+          "omegaReceipt": "gtr_16cf276d-0e2c-4622-b0fe-e2da5ec32fb0",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:11.358Z",
+          "pass": 4
+        },
+        "orders-2026-12-24.db": {
+          "file": "orders-2026-12-24.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 208,
+          "omegaReceipt": "gtr_f3333fe3-85d6-4ca8-af91-f6234813bf98",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:11.769Z",
+          "pass": 4
+        },
+        "orders-2026-12-25.db": {
+          "file": "orders-2026-12-25.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 161,
+          "omegaReceipt": "gtr_f05490d0-2bab-4f86-9107-a2a1c5b2dfeb",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:12.083Z",
+          "pass": 4
+        },
+        "orders-2026-12-26.db": {
+          "file": "orders-2026-12-26.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 161,
+          "omegaReceipt": "gtr_5287c9f5-14ca-4602-9535-cb21e1118a8b",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T11:02:12.403Z",
+          "pass": 4
+        }
+      }
+    },
+    {
+      "pass": 5,
+      "startedAt": "2026-12-19T12:02:15.445Z",
+      "finishedAt": "2026-12-19T12:02:20.598Z",
+      "arrived": "orders-2026-12-27.db",
+      "results": {
+        "orders-2026-12-11.db": {
+          "file": "orders-2026-12-11.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "claimed": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "ms": 172,
+          "omegaReceipt": "gtr_35211366-2a74-4f33-9bb9-372e0ee400aa",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:15.918Z",
+          "pass": 5
+        },
+        "orders-2026-12-12.db": {
+          "file": "orders-2026-12-12.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "claimed": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "ms": 155,
+          "omegaReceipt": "gtr_bb610e26-ed6c-457c-86d1-d8463967e93c",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:16.276Z",
+          "pass": 5
+        },
+        "orders-2026-12-13.db": {
+          "file": "orders-2026-12-13.db",
+          "verdict": "FAIL",
+          "code": "CORRUPT",
+          "reason": "database integrity check failed on the restored copy",
+          "detail": "database disk image is malformed",
+          "counts": null,
+          "claimed": {
+            "customers": 47,
+            "orders": 235,
+            "orderItems": 467,
+            "revenueCents": 32074796
+          },
+          "ms": 5,
+          "omegaReceipt": "gtr_66488bc5-5f0d-40ce-bde6-3bfad35444ad",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T12:02:16.408Z",
+          "pass": 5
+        },
+        "orders-2026-12-14.db": {
+          "file": "orders-2026-12-14.db",
+          "verdict": "FAIL",
+          "code": "BOOT_FAILED",
+          "reason": "app refused to boot on the restored backup",
+          "detail": "database open failed: no such table: meta",
+          "counts": null,
+          "claimed": {
+            "customers": 49,
+            "orders": 260,
+            "orderItems": 510,
+            "revenueCents": 38743289
+          },
+          "ms": 88,
+          "omegaReceipt": "gtr_5318dc18-c6be-4f82-b7aa-16b81968c962",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T12:02:16.595Z",
+          "pass": 5
+        },
+        "orders-2026-12-15.db": {
+          "file": "orders-2026-12-15.db",
+          "verdict": "FAIL",
+          "code": "SMOKE_FAILED",
+          "reason": "app booted but a smoke query failed",
+          "detail": "/orders/count returned 500",
+          "counts": null,
+          "claimed": {
+            "customers": 52,
+            "orders": 288,
+            "orderItems": 573,
+            "revenueCents": 37403943
+          },
+          "ms": 156,
+          "omegaReceipt": "gtr_458f6afe-aeaa-4c39-bccc-e561ce2aeff4",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T12:02:16.923Z",
+          "pass": 5
+        },
+        "orders-2026-12-16.db": {
+          "file": "orders-2026-12-16.db",
+          "verdict": "FAIL",
+          "code": "EMPTY",
+          "reason": "backup file is empty",
+          "detail": "",
+          "counts": null,
+          "claimed": {
+            "customers": 55,
+            "orders": 310,
+            "orderItems": 0,
+            "revenueCents": 0
+          },
+          "ms": 0,
+          "omegaReceipt": "gtr_38b59060-6b87-42b0-a4b0-e2f9d84c96f0",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T12:02:17.026Z",
+          "pass": 5
+        },
+        "orders-2026-12-17.db": {
+          "file": "orders-2026-12-17.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "claimed": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "ms": 147,
+          "omegaReceipt": "gtr_ec5694e4-d7ac-40d7-a33e-ab5176b4dccd",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:17.342Z",
+          "pass": 5
+        },
+        "orders-2026-12-18.db": {
+          "file": "orders-2026-12-18.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 158,
+          "omegaReceipt": "gtr_6e80b81b-c849-42bc-b593-2584ceeecb2b",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:17.670Z",
+          "pass": 5
+        },
+        "orders-2026-12-19.db": {
+          "file": "orders-2026-12-19.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 172,
+          "omegaReceipt": "gtr_8799936d-a79a-4425-b914-552017502a98",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:18.016Z",
+          "pass": 5
+        },
+        "orders-2026-12-20.db": {
+          "file": "orders-2026-12-20.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 156,
+          "omegaReceipt": "gtr_9dcfa098-b3fa-43f9-a222-5fab7c128d8a",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:18.330Z",
+          "pass": 5
+        },
+        "orders-2026-12-21.db": {
+          "file": "orders-2026-12-21.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 157,
+          "omegaReceipt": "gtr_3958c3c0-4f8d-44ad-b274-835b9d7f457b",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:18.646Z",
+          "pass": 5
+        },
+        "orders-2026-12-22.db": {
+          "file": "orders-2026-12-22.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 163,
+          "omegaReceipt": "gtr_229647c1-5e71-4af0-be44-fc5703847806",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:18.975Z",
+          "pass": 5
+        },
+        "orders-2026-12-23.db": {
+          "file": "orders-2026-12-23.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 185,
+          "omegaReceipt": "gtr_13533049-55d3-4443-b395-1e848c424538",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:19.322Z",
+          "pass": 5
+        },
+        "orders-2026-12-24.db": {
+          "file": "orders-2026-12-24.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 150,
+          "omegaReceipt": "gtr_53e09f0f-87a1-45ca-88ab-c005ac126411",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:19.629Z",
+          "pass": 5
+        },
+        "orders-2026-12-25.db": {
+          "file": "orders-2026-12-25.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 161,
+          "omegaReceipt": "gtr_c604d648-3d5d-42a4-a8ae-2f12e0b18c6f",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:19.949Z",
+          "pass": 5
+        },
+        "orders-2026-12-26.db": {
+          "file": "orders-2026-12-26.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 152,
+          "omegaReceipt": "gtr_8f1183cd-8275-4073-ac4d-edbef8ae4f8a",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:20.259Z",
+          "pass": 5
+        },
+        "orders-2026-12-27.db": {
+          "file": "orders-2026-12-27.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 180,
+          "omegaReceipt": "gtr_54cd85d5-e4f7-431f-aa11-910b34feaeeb",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T12:02:20.596Z",
+          "pass": 5
+        }
+      }
+    },
+    {
+      "pass": 6,
+      "startedAt": "2026-12-19T13:02:29.710Z",
+      "finishedAt": "2026-12-19T13:02:35.007Z",
+      "arrived": "orders-2026-12-28.db",
+      "results": {
+        "orders-2026-12-11.db": {
+          "file": "orders-2026-12-11.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "claimed": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "ms": 195,
+          "omegaReceipt": "gtr_c51430fc-69de-4601-a57a-1c49b3f7a2fa",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:30.220Z",
+          "pass": 6
+        },
+        "orders-2026-12-12.db": {
+          "file": "orders-2026-12-12.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "claimed": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "ms": 170,
+          "omegaReceipt": "gtr_49beb1eb-95f8-408d-89bf-3d80a5fe5149",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:30.626Z",
+          "pass": 6
+        },
+        "orders-2026-12-13.db": {
+          "file": "orders-2026-12-13.db",
+          "verdict": "FAIL",
+          "code": "CORRUPT",
+          "reason": "database integrity check failed on the restored copy",
+          "detail": "database disk image is malformed",
+          "counts": null,
+          "claimed": {
+            "customers": 47,
+            "orders": 235,
+            "orderItems": 467,
+            "revenueCents": 32074796
+          },
+          "ms": 5,
+          "omegaReceipt": "gtr_8b3e7c15-0b45-455f-a370-91da9f417f59",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T13:02:30.729Z",
+          "pass": 6
+        },
+        "orders-2026-12-14.db": {
+          "file": "orders-2026-12-14.db",
+          "verdict": "FAIL",
+          "code": "BOOT_FAILED",
+          "reason": "app refused to boot on the restored backup",
+          "detail": "database open failed: no such table: meta",
+          "counts": null,
+          "claimed": {
+            "customers": 49,
+            "orders": 260,
+            "orderItems": 510,
+            "revenueCents": 38743289
+          },
+          "ms": 85,
+          "omegaReceipt": "gtr_99297491-d4e9-4727-97a3-fdc996d40edc",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T13:02:30.904Z",
+          "pass": 6
+        },
+        "orders-2026-12-15.db": {
+          "file": "orders-2026-12-15.db",
+          "verdict": "FAIL",
+          "code": "SMOKE_FAILED",
+          "reason": "app booted but a smoke query failed",
+          "detail": "/orders/count returned 500",
+          "counts": null,
+          "claimed": {
+            "customers": 52,
+            "orders": 288,
+            "orderItems": 573,
+            "revenueCents": 37403943
+          },
+          "ms": 146,
+          "omegaReceipt": "gtr_bfe4c2bd-dbf9-4ecd-b5c8-88302cceadf9",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T13:02:31.207Z",
+          "pass": 6
+        },
+        "orders-2026-12-16.db": {
+          "file": "orders-2026-12-16.db",
+          "verdict": "FAIL",
+          "code": "EMPTY",
+          "reason": "backup file is empty",
+          "detail": "",
+          "counts": null,
+          "claimed": {
+            "customers": 55,
+            "orders": 310,
+            "orderItems": 0,
+            "revenueCents": 0
+          },
+          "ms": 0,
+          "omegaReceipt": "gtr_4c3e0bd9-f390-4b3d-abc7-7fb172b10153",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T13:02:31.294Z",
+          "pass": 6
+        },
+        "orders-2026-12-17.db": {
+          "file": "orders-2026-12-17.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "claimed": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "ms": 155,
+          "omegaReceipt": "gtr_27aaa48f-eb43-4d06-b64b-e834b39ed0e0",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:31.623Z",
+          "pass": 6
+        },
+        "orders-2026-12-18.db": {
+          "file": "orders-2026-12-18.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 147,
+          "omegaReceipt": "gtr_4641061f-0bac-4e75-ae75-39be3f56844b",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:31.917Z",
+          "pass": 6
+        },
+        "orders-2026-12-19.db": {
+          "file": "orders-2026-12-19.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 155,
+          "omegaReceipt": "gtr_41bbfe69-37b0-4874-b04e-ed92ac56a6c9",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:32.220Z",
+          "pass": 6
+        },
+        "orders-2026-12-20.db": {
+          "file": "orders-2026-12-20.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 152,
+          "omegaReceipt": "gtr_178b9a5e-4275-443e-b3f7-72dda73f934e",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:32.518Z",
+          "pass": 6
+        },
+        "orders-2026-12-21.db": {
+          "file": "orders-2026-12-21.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 156,
+          "omegaReceipt": "gtr_e230af21-d535-4b7b-9b8b-34cda353c1ca",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:32.829Z",
+          "pass": 6
+        },
+        "orders-2026-12-22.db": {
+          "file": "orders-2026-12-22.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 173,
+          "omegaReceipt": "gtr_3db70732-40c9-4b69-8c49-2a5dfe5e5b61",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:33.167Z",
+          "pass": 6
+        },
+        "orders-2026-12-23.db": {
+          "file": "orders-2026-12-23.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 163,
+          "omegaReceipt": "gtr_3bfb67c4-25dd-4d92-bab7-3cb6e0af3207",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:33.482Z",
+          "pass": 6
+        },
+        "orders-2026-12-24.db": {
+          "file": "orders-2026-12-24.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 161,
+          "omegaReceipt": "gtr_eb7b42f4-74dd-4d4e-97b6-1089d52915d3",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:33.797Z",
+          "pass": 6
+        },
+        "orders-2026-12-25.db": {
+          "file": "orders-2026-12-25.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 157,
+          "omegaReceipt": "gtr_5e55ec55-a321-41ef-8c0e-ce264e382daf",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:34.101Z",
+          "pass": 6
+        },
+        "orders-2026-12-26.db": {
+          "file": "orders-2026-12-26.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 150,
+          "omegaReceipt": "gtr_45fd68ae-d91c-4c27-af8a-b21437f4f7ed",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:34.397Z",
+          "pass": 6
+        },
+        "orders-2026-12-27.db": {
+          "file": "orders-2026-12-27.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 157,
+          "omegaReceipt": "gtr_fa3b97a7-5565-46bb-878c-ffd74a5ebb9e",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:34.705Z",
+          "pass": 6
+        },
+        "orders-2026-12-28.db": {
+          "file": "orders-2026-12-28.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 76,
+            "orders": 490,
+            "orderItems": 490,
+            "revenueCents": 23503368
+          },
+          "claimed": {
+            "customers": 76,
+            "orders": 490,
+            "orderItems": 490,
+            "revenueCents": 23503368
+          },
+          "ms": 146,
+          "omegaReceipt": "gtr_804f6781-b309-423e-a714-2060988b6342",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T13:02:35.005Z",
+          "pass": 6
+        }
+      }
+    },
+    {
+      "pass": 7,
+      "startedAt": "2026-12-19T14:02:32.523Z",
+      "finishedAt": "2026-12-19T14:02:38.266Z",
+      "arrived": "orders-2026-12-29.db",
+      "results": {
+        "orders-2026-12-11.db": {
+          "file": "orders-2026-12-11.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "claimed": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "ms": 163,
+          "omegaReceipt": "gtr_e0f6d5b6-b105-4e4e-87b6-6d4f548999df",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:32.995Z",
+          "pass": 7
+        },
+        "orders-2026-12-12.db": {
+          "file": "orders-2026-12-12.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "claimed": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "ms": 208,
+          "omegaReceipt": "gtr_fc072ebe-7109-4335-975f-f8d75a7a459c",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:33.409Z",
+          "pass": 7
+        },
+        "orders-2026-12-13.db": {
+          "file": "orders-2026-12-13.db",
+          "verdict": "FAIL",
+          "code": "CORRUPT",
+          "reason": "database integrity check failed on the restored copy",
+          "detail": "database disk image is malformed",
+          "counts": null,
+          "claimed": {
+            "customers": 47,
+            "orders": 235,
+            "orderItems": 467,
+            "revenueCents": 32074796
+          },
+          "ms": 4,
+          "omegaReceipt": "gtr_9b92de29-f614-4e98-8a87-82e0a8e87071",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T14:02:33.516Z",
+          "pass": 7
+        },
+        "orders-2026-12-14.db": {
+          "file": "orders-2026-12-14.db",
+          "verdict": "FAIL",
+          "code": "BOOT_FAILED",
+          "reason": "app refused to boot on the restored backup",
+          "detail": "database open failed: no such table: meta",
+          "counts": null,
+          "claimed": {
+            "customers": 49,
+            "orders": 260,
+            "orderItems": 510,
+            "revenueCents": 38743289
+          },
+          "ms": 87,
+          "omegaReceipt": "gtr_c8cd48e5-4b4d-4603-8629-7e383e1bd3bf",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T14:02:33.700Z",
+          "pass": 7
+        },
+        "orders-2026-12-15.db": {
+          "file": "orders-2026-12-15.db",
+          "verdict": "FAIL",
+          "code": "SMOKE_FAILED",
+          "reason": "app booted but a smoke query failed",
+          "detail": "/orders/count returned 500",
+          "counts": null,
+          "claimed": {
+            "customers": 52,
+            "orders": 288,
+            "orderItems": 573,
+            "revenueCents": 37403943
+          },
+          "ms": 144,
+          "omegaReceipt": "gtr_b955b996-6e2c-4f5c-afd6-1378c622d09d",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T14:02:34.036Z",
+          "pass": 7
+        },
+        "orders-2026-12-16.db": {
+          "file": "orders-2026-12-16.db",
+          "verdict": "FAIL",
+          "code": "EMPTY",
+          "reason": "backup file is empty",
+          "detail": "",
+          "counts": null,
+          "claimed": {
+            "customers": 55,
+            "orders": 310,
+            "orderItems": 0,
+            "revenueCents": 0
+          },
+          "ms": 0,
+          "omegaReceipt": "gtr_ca5d9ee1-24ec-4bf5-b22d-fd438915276e",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T14:02:34.134Z",
+          "pass": 7
+        },
+        "orders-2026-12-17.db": {
+          "file": "orders-2026-12-17.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "claimed": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "ms": 155,
+          "omegaReceipt": "gtr_9e5d2fdd-54e7-4ebd-93f4-12863c624afa",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:34.461Z",
+          "pass": 7
+        },
+        "orders-2026-12-18.db": {
+          "file": "orders-2026-12-18.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 153,
+          "omegaReceipt": "gtr_793ba9a8-3717-4bb5-a3da-f3c14412e4a9",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:34.768Z",
+          "pass": 7
+        },
+        "orders-2026-12-19.db": {
+          "file": "orders-2026-12-19.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 161,
+          "omegaReceipt": "gtr_a120ac8a-7d50-4d43-935e-bdcedb8a6402",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:35.094Z",
+          "pass": 7
+        },
+        "orders-2026-12-20.db": {
+          "file": "orders-2026-12-20.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 162,
+          "omegaReceipt": "gtr_a39f4320-7de3-4004-b2e7-9589220a06ae",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:35.417Z",
+          "pass": 7
+        },
+        "orders-2026-12-21.db": {
+          "file": "orders-2026-12-21.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 156,
+          "omegaReceipt": "gtr_98e68ac1-598d-44ef-ba5b-8814e79829fa",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:35.732Z",
+          "pass": 7
+        },
+        "orders-2026-12-22.db": {
+          "file": "orders-2026-12-22.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 146,
+          "omegaReceipt": "gtr_4ccf2dbf-25cd-4ea5-ae3a-68b19a2a1826",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:36.026Z",
+          "pass": 7
+        },
+        "orders-2026-12-23.db": {
+          "file": "orders-2026-12-23.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 150,
+          "omegaReceipt": "gtr_f195dc41-79a4-481f-8a2d-b3cb8343e2eb",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:36.332Z",
+          "pass": 7
+        },
+        "orders-2026-12-24.db": {
+          "file": "orders-2026-12-24.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 160,
+          "omegaReceipt": "gtr_a524b678-03cc-42f4-9b80-b69ae9a5388e",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:36.669Z",
+          "pass": 7
+        },
+        "orders-2026-12-25.db": {
+          "file": "orders-2026-12-25.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 162,
+          "omegaReceipt": "gtr_d89430ac-64ef-4111-aabb-d20c8ea3f987",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:36.981Z",
+          "pass": 7
+        },
+        "orders-2026-12-26.db": {
+          "file": "orders-2026-12-26.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 161,
+          "omegaReceipt": "gtr_294bc40e-7271-4b16-a05d-e166ee8d1002",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:37.315Z",
+          "pass": 7
+        },
+        "orders-2026-12-27.db": {
+          "file": "orders-2026-12-27.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 162,
+          "omegaReceipt": "gtr_aee1aa7e-1015-42e6-8c8d-f5e5d1b590ce",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:37.631Z",
+          "pass": 7
+        },
+        "orders-2026-12-28.db": {
+          "file": "orders-2026-12-28.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 76,
+            "orders": 490,
+            "orderItems": 490,
+            "revenueCents": 23503368
+          },
+          "claimed": {
+            "customers": 76,
+            "orders": 490,
+            "orderItems": 490,
+            "revenueCents": 23503368
+          },
+          "ms": 160,
+          "omegaReceipt": "gtr_f12a06e6-1196-4f69-92ba-c35a15241fbb",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:37.944Z",
+          "pass": 7
+        },
+        "orders-2026-12-29.db": {
+          "file": "orders-2026-12-29.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 79,
+            "orders": 515,
+            "orderItems": 515,
+            "revenueCents": 24805146
+          },
+          "claimed": {
+            "customers": 79,
+            "orders": 515,
+            "orderItems": 515,
+            "revenueCents": 24805146
+          },
+          "ms": 162,
+          "omegaReceipt": "gtr_e202f9cd-c0c4-4ef4-8d92-476007a56d1e",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T14:02:38.264Z",
+          "pass": 7
+        }
+      }
+    },
+    {
+      "pass": 8,
+      "startedAt": "2026-12-19T15:02:22.451Z",
+      "finishedAt": "2026-12-19T15:02:28.603Z",
+      "arrived": "orders-2026-12-30.db",
+      "results": {
+        "orders-2026-12-11.db": {
+          "file": "orders-2026-12-11.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "claimed": {
+            "customers": 40,
+            "orders": 180,
+            "orderItems": 365,
+            "revenueCents": 23286454
+          },
+          "ms": 192,
+          "omegaReceipt": "gtr_f51ae421-ca6c-410f-a56b-c0b22d54fa4e",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:22.941Z",
+          "pass": 8
+        },
+        "orders-2026-12-12.db": {
+          "file": "orders-2026-12-12.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "claimed": {
+            "customers": 44,
+            "orders": 210,
+            "orderItems": 388,
+            "revenueCents": 27103257
+          },
+          "ms": 147,
+          "omegaReceipt": "gtr_eb11f718-5810-44ee-8e2d-6b8432b1f318",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:23.267Z",
+          "pass": 8
+        },
+        "orders-2026-12-13.db": {
+          "file": "orders-2026-12-13.db",
+          "verdict": "FAIL",
+          "code": "CORRUPT",
+          "reason": "database integrity check failed on the restored copy",
+          "detail": "database disk image is malformed",
+          "counts": null,
+          "claimed": {
+            "customers": 47,
+            "orders": 235,
+            "orderItems": 467,
+            "revenueCents": 32074796
+          },
+          "ms": 6,
+          "omegaReceipt": "gtr_b62cbd2b-75ac-46e8-9d59-a436f31c86bf",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T15:02:23.378Z",
+          "pass": 8
+        },
+        "orders-2026-12-14.db": {
+          "file": "orders-2026-12-14.db",
+          "verdict": "FAIL",
+          "code": "BOOT_FAILED",
+          "reason": "app refused to boot on the restored backup",
+          "detail": "database open failed: no such table: meta",
+          "counts": null,
+          "claimed": {
+            "customers": 49,
+            "orders": 260,
+            "orderItems": 510,
+            "revenueCents": 38743289
+          },
+          "ms": 83,
+          "omegaReceipt": "gtr_ca31d546-d753-4d4d-93b8-3cd6cc1f6857",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T15:02:23.562Z",
+          "pass": 8
+        },
+        "orders-2026-12-15.db": {
+          "file": "orders-2026-12-15.db",
+          "verdict": "FAIL",
+          "code": "SMOKE_FAILED",
+          "reason": "app booted but a smoke query failed",
+          "detail": "/orders/count returned 500, expected 200",
+          "counts": null,
+          "claimed": {
+            "customers": 52,
+            "orders": 288,
+            "orderItems": 573,
+            "revenueCents": 37403943
+          },
+          "ms": 160,
+          "omegaReceipt": "gtr_246aeb59-c9c2-4f03-bda4-fb348e32e049",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T15:02:23.889Z",
+          "pass": 8
+        },
+        "orders-2026-12-16.db": {
+          "file": "orders-2026-12-16.db",
+          "verdict": "FAIL",
+          "code": "EMPTY",
+          "reason": "backup file is empty",
+          "detail": "",
+          "counts": null,
+          "claimed": {
+            "customers": 55,
+            "orders": 310,
+            "orderItems": 0,
+            "revenueCents": 0
+          },
+          "ms": 0,
+          "omegaReceipt": "gtr_e4aa590b-1536-4931-85f8-d1845621655b",
+          "omegaReceiptStatus": "failed",
+          "checkedAt": "2026-12-19T15:02:23.998Z",
+          "pass": 8
+        },
+        "orders-2026-12-17.db": {
+          "file": "orders-2026-12-17.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "claimed": {
+            "customers": 58,
+            "orders": 340,
+            "orderItems": 684,
+            "revenueCents": 52488053
+          },
+          "ms": 151,
+          "omegaReceipt": "gtr_a22f1411-6309-4f98-8791-111a5f0a0a4d",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:24.329Z",
+          "pass": 8
+        },
+        "orders-2026-12-18.db": {
+          "file": "orders-2026-12-18.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 168,
+          "omegaReceipt": "gtr_bc9b7a35-7f49-4a1d-b983-585e27420cba",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:24.689Z",
+          "pass": 8
+        },
+        "orders-2026-12-19.db": {
+          "file": "orders-2026-12-19.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 163,
+          "omegaReceipt": "gtr_a5ed0e40-c55d-4d93-8d91-b9224c06f18c",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:25.029Z",
+          "pass": 8
+        },
+        "orders-2026-12-20.db": {
+          "file": "orders-2026-12-20.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 154,
+          "omegaReceipt": "gtr_5912e54e-b840-450c-b5cc-87e726fd7537",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:25.358Z",
+          "pass": 8
+        },
+        "orders-2026-12-21.db": {
+          "file": "orders-2026-12-21.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 154,
+          "omegaReceipt": "gtr_b0716523-0966-43a0-94f0-53ba9ccd599a",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:25.677Z",
+          "pass": 8
+        },
+        "orders-2026-12-22.db": {
+          "file": "orders-2026-12-22.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 153,
+          "omegaReceipt": "gtr_aa39635c-2c55-49bb-a8a2-3ff3f6288719",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:25.993Z",
+          "pass": 8
+        },
+        "orders-2026-12-23.db": {
+          "file": "orders-2026-12-23.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "claimed": {
+            "customers": 61,
+            "orders": 365,
+            "orderItems": 365,
+            "revenueCents": 17864378
+          },
+          "ms": 152,
+          "omegaReceipt": "gtr_ff456ac3-af9e-4b9c-8081-23d29a4f517a",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:26.312Z",
+          "pass": 8
+        },
+        "orders-2026-12-24.db": {
+          "file": "orders-2026-12-24.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "claimed": {
+            "customers": 64,
+            "orders": 390,
+            "orderItems": 390,
+            "revenueCents": 18662856
+          },
+          "ms": 163,
+          "omegaReceipt": "gtr_cbebd28e-6d49-4ca9-9ce0-3a7faf72cbac",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:26.649Z",
+          "pass": 8
+        },
+        "orders-2026-12-25.db": {
+          "file": "orders-2026-12-25.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "claimed": {
+            "customers": 67,
+            "orders": 415,
+            "orderItems": 415,
+            "revenueCents": 20089994
+          },
+          "ms": 146,
+          "omegaReceipt": "gtr_c2c5b37c-bc40-4012-8285-745d01ee7e1b",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:26.979Z",
+          "pass": 8
+        },
+        "orders-2026-12-26.db": {
+          "file": "orders-2026-12-26.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "claimed": {
+            "customers": 70,
+            "orders": 440,
+            "orderItems": 440,
+            "revenueCents": 21105792
+          },
+          "ms": 152,
+          "omegaReceipt": "gtr_0e437e1e-233c-4faf-bf0a-7b372740d691",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:27.293Z",
+          "pass": 8
+        },
+        "orders-2026-12-27.db": {
+          "file": "orders-2026-12-27.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "claimed": {
+            "customers": 73,
+            "orders": 465,
+            "orderItems": 465,
+            "revenueCents": 22190250
+          },
+          "ms": 164,
+          "omegaReceipt": "gtr_38ff5d46-5f18-45ce-b65e-0513f1fa4c71",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:27.625Z",
+          "pass": 8
+        },
+        "orders-2026-12-28.db": {
+          "file": "orders-2026-12-28.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 76,
+            "orders": 490,
+            "orderItems": 490,
+            "revenueCents": 23503368
+          },
+          "claimed": {
+            "customers": 76,
+            "orders": 490,
+            "orderItems": 490,
+            "revenueCents": 23503368
+          },
+          "ms": 166,
+          "omegaReceipt": "gtr_587962b6-3746-4b3c-b025-4873876a3093",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:27.952Z",
+          "pass": 8
+        },
+        "orders-2026-12-29.db": {
+          "file": "orders-2026-12-29.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 79,
+            "orders": 515,
+            "orderItems": 515,
+            "revenueCents": 24805146
+          },
+          "claimed": {
+            "customers": 79,
+            "orders": 515,
+            "orderItems": 515,
+            "revenueCents": 24805146
+          },
+          "ms": 154,
+          "omegaReceipt": "gtr_8ee29818-4a85-46f0-baec-451694e9bc89",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:28.274Z",
+          "pass": 8
+        },
+        "orders-2026-12-30.db": {
+          "file": "orders-2026-12-30.db",
+          "verdict": "PASS",
+          "code": "OK",
+          "reason": "app booted on the restored backup and counts reconciled",
+          "detail": "",
+          "counts": {
+            "customers": 82,
+            "orders": 540,
+            "orderItems": 540,
+            "revenueCents": 25855584
+          },
+          "claimed": {
+            "customers": 82,
+            "orders": 540,
+            "orderItems": 540,
+            "revenueCents": 25855584
+          },
+          "ms": 156,
+          "omegaReceipt": "gtr_7dde3f3f-5c62-4871-8f68-8ed4a41cae69",
+          "omegaReceiptStatus": "passed",
+          "checkedAt": "2026-12-19T15:02:28.601Z",
+          "pass": 8
+        }
+      }
+    }
+  ],
+  "verifications": 132
+}
